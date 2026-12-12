@@ -7,7 +7,7 @@ STUDIED + checked against primary sources (2026-12-09):
 - Shake profiles from real captures at 24 fps: tripod-like 0.05-0.10 deg rms; handheld still 0.13-0.35 deg rms, 0.2-0.4 deg/s, 74-100 % of power below 0.5 Hz; walk 0.3-0.8 deg rms with stride band 0.5-1.5 Hz; run 1.3-2.2 deg rms [Camera Shakify CC0 data]
 - Human handheld/walk keeps <=3 % of shake power above 3 Hz (run 2-7 %); sine-product shakes above 12 Hz alias at 24 fps into jitter. Use band-limited noise; impacts at 2-6 Hz [Shakify data, own calc]
 - Pan/tilt <= one image width per 7 s at 24 fps / 180 deg (rule of thumb, any lens): Short 154 px/s = 6.4 px/frame = 6.5 / 3.3 / 1.9 deg/s at 24/50/85 mm; long video 15 px/frame [RED red-101]
-- Phones refresh at 60 Hz (uneven 3:2 cadence for 24 fps): check pans on the phone (to test)
+- Phones refresh at 60 Hz (uneven 3:2 cadence for 24 fps): simulated 2026-12-12 (60 Hz: 1.2 v peak error, 21 % of it a 12 Hz stutter; 90 Hz: 13 %; 120 Hz: even) and 11 of our Shorts measured with scripts/motion_judder.py; rules in SKILL.md 3u. A real phone A/B is still to do
 - Dolly D toward a layer at d scales it by d/(d-D); frame-edge shift ~960 x D/d px, so layers nearer than ~960 x D need their own scale; beyond that a push is a zoom [own calc]
 - Blender AUTO_CLAMPED handles between holds = 0.390 of the interval (1/2.5614): peak speed 1.64x, 13.8 % done at 25 % time; fcurve.auto_smoothing='CONT_ACCEL' gives 1/3 = smoothstep (1.50x) [Blender 5.3 source curve.cc]
 - SINE/CUBIC/QUINT/EXPO keys default to easing 'AUTO' = ease-in only (end at full speed), BACK 'AUTO' = ease-out. Set 'EASE_IN_OUT' explicitly; in-out peaks are 1.57 / 3 / 5 / 6.9x, so cameras use BEZIER or SINE in-out only [Blender 5.3 source fcurve.cc]

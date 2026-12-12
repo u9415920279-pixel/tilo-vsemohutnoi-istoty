@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.28.0, 2026-12-12)
+# Space CGI Artist (living skill, v0.29.0, 2026-12-12)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -782,6 +782,32 @@ TESTED (synthetic sky + 2 real chunks, encoded like YouTube: H.264 3 Mbit/s and 
   decision checked by eye, not a codec fix. Beauty first: no lift on that chapter.
 - Prove test variants differ (cmp / hash) before reading a table: a branch bug gave two "different" rows identical
   files. Notes: learning/2026-12-12-dark-scenes.md.
+
+## 3u. 24 fps on phone screens: judder and safe motion speeds (study 10, 2026-12-12)
+STUDIED: Chapiro, Atkins, Daly 2019 (ACM TOG 38(5) 142, Dolby): pans of 17/11/7/5 s across the screen = 2/3/4.7/6.6
+deg/s at 3 picture heights; frame rate is the strongest judder factor, then luminance and speed (brighter = more
+judder); contrast 0.5-0.95 and shutter angle 0/180/360 deg were NOT significant for the judder score; a 7-s pan at
+24 Hz and 2.5 cd/m2 mean was their upper bound of acceptable cinema judder. RED/Sony rule: one frame width per >= 7 s.
+Android players switch the screen rate only when seamless (Media3 default), so a 60 Hz phone shows 24 fps as 3:2.
+How the YouTube app handles 24 fps on phones: no official source (unknown).
+TESTED (own simulation + measurement):
+- Refresh maths (eye tracking a pan of v px per frame): 48/120/144 Hz hold every frame evenly (error 1.0 v, 0 % below
+  20 Hz); 60 Hz (3:2) 1.2 v with 21 % of the error power as a 12 Hz stutter; 90 Hz (4,4,4,3) 1.2 v, 13 % as a 6 Hz beat.
+  30 fps divides 60, 90 and 120 Hz evenly; 24 fps divides only 48, 120 and 144.
+- pipeline/tools/motion_judder.py (copy: scripts/motion_judder.py; phase correlation, whole frame + 4x6 blocks, p90,
+  stretches >= 0.5 s) read a synthetic 8 px/frame pan as 8.0. Limits in frame-width terms: SOFT = width/(7 x fps)
+  (6.4 px/fr on a 1080-wide Short, 11.4 on 1920), HARD = 2.5 x SOFT (16 px/fr = 4.7 deg/s on a phone at 30 cm).
+- 11 of our Shorts: tripod timelapses (black hole near the Sun, Tanis) never pass HARD; the risky shots are a fast
+  zoom into a star field (SN 1054: sharp stars jump 15-80 px/fr for 2.6 s), a star field turning ~16 px/fr (Pluto
+  end) and old flights (dust devil 58-78 px/fr for 12 s, comet 20-49 px/fr).
+Rules:
+- Keep sustained motion (>= 0.5 s) under SOFT; flashes, cuts and whips do not count.
+- Above HARD pick one: slow it / spread it over more time; draw point sources (stars) as streaks along the motion
+  (blur = 0.5 x px/frame at 180 deg) so a still eye sees a line, not a stepping dot (our reasoning, to test on a
+  phone); or make that Short at 30 fps (comp-only cost, our plates are stills).
+- Do not relax the rule because the phone screen is small: phones are brighter than cinema.
+- Run motion_judder.py on every final next to the eyes check; CHECK = a HARD stretch exists, look at it.
+Notes: learning/2026-12-12-judder-24fps.md.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
