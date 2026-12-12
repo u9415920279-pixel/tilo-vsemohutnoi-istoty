@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Tested craft rules for physically accurate space CGI videos (YouTube Shorts 9:16 and narrated long videos) made with Blender 5.x from Python, numpy comps, local TTS and our own sound. Covers frame 0 and the viewer trap, fact checks, look-dev of alien skies, scale figures, weak-CPU renders, 24 fps judder, finish and BT.709 encode, captions, sound and loudness, narration, long-video assembly and thumbnails. Use it whenever you plan, script, look-dev, render, comp, finish, score, caption, check or package a space-sky or "what you'd see there" video, even if the skill is not named (a giant planet over a landscape, an impact, a black hole, a night sky, a dusk on Mars), and after every lesson or finished video to record what was learned.
 ---
 
-# Space CGI Artist (living skill, v1.2.0, 2026-12-12)
+# Space CGI Artist (living skill, v1.2.1, 2026-12-12)
 
 Rules we learned making space CGI for a YouTube channel, each with its evidence. This file is the core: the workflow,
 the rules that decided videos most often, and an index. The detail lives in `references/` and is read only for the

@@ -77,7 +77,9 @@ TESTED on Long #1 (learning/2026-12-12-say-see.md):
   lit from behind") fixes it without re-voicing. Tags sit beside the sky object, never on it.
 - TESTED 12-12, fixes after the chapters are rendered (post_long.py): chapter lengths are fixed by the narration, so a
   dead stretch under words cannot be shortened; fix the picture at the same frame count, redoing only the touched 5-s
-  chunks (decode/encode round trip measured PSNR Y 45.5 / UV 59.7 dB). A slow push (z 1.08-1.10, smoothstep) anchored
+  chunks. Decode AND encode with scale flags=accurate_rnd+full_chroma_int: without them each yuv->rgb->yuv trip
+  darkened Y by 1.27 levels (a visible step where a fixed chunk meets an old one in the dark); with them the round
+  trip measured PSNR Y 51.2 dB and a 0.02-level shift. A slow push (z 1.08-1.10, smoothstep) anchored
   ON the burned-in CGI label keeps the label still (it only grows); add held grain BEFORE the push so it moves with
   the picture; a pointer tag that tracks a moving point is drawn at 4x and reduced, so it slides smoothly.
 

@@ -82,3 +82,4 @@
   sol-4426 clip: parallel ripples with sawtooth crests, CO2 veil and pastel iridescence; 3 look-dev rounds: crest
   warp must stay under ~1/4 wavelength, a second ripple set nearly parallel; look not finished.
 - 1.2.0 (2026-12-12): long-video 3r++ say-see means meaning, not only timing (Enceladus spray vs E ring) + picture fixes after render (post_long.py: push anchored on the label, held grain before the push, tracked tags); camera-finish 3d: ffmpeg 9 drops -color_primaries/-color_trc after a filter chain, fix with setparams or h264_metadata.
+- 1.2.1 (2026-12-12): long-video 3r++: swscale accurate_rnd+full_chroma_int on every yuv<->rgb trip (-1.27 Y levels without it, measured).
