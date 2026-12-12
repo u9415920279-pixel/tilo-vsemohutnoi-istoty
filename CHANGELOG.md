@@ -72,3 +72,12 @@
 - 0.28.0 (2026-12-12): 3t night skies that survive YouTube compression (CAMBI after a YouTube-like encode; grain held 12 frames beats per-frame grain; lift is a grade call checked by eye; prove test variants differ).
 - 0.29.0 (2026-12-12): 3u 24 fps on phone screens (judder study: Chapiro 2019 numbers, 3:2 and 90 Hz cadence simulated, 11 own Shorts measured; SOFT/HARD motion limits; scripts/motion_judder.py).
 - 0.30.0 (2026-12-12): 3v still volumes that move honestly (time-rate test: stream / still / streak; flow maps with variance-preserving blend + noise phase offsets, measured; cloud decks projected from the ground; Mars twilight clouds look-dev; scripts/flowmap.py).
+- 1.0.0 (2026-12-12): rebuilt for progressive disclosure. SKILL.md went from 1027 lines / 99.7 KB to a ~170-line core
+  (how to use it, the learning loop, a 10-step production workflow, the top tested rules, an index and a scripts
+  table); every lesson moved verbatim, with its section number, into 10 topic files (shorts, facts, figures, blender,
+  camera-finish, lookdev-skies, lookdev-airless, lookdev-night, long-video, sound-voice; 3u and 3v appended to motion).
+  A line-by-line check found nothing lost. New scripts/selftest.py builds synthetic inputs and checks all 9 scripts
+  (18/18 pass). Description rewritten with triggers; the stale v0.6.2 header fixed.
+- 1.1.0 (2026-12-12): section 3w (lookdev-skies) - Mars twilight wave clouds from NASA PIA24645 / PIA25739 and the
+  sol-4426 clip: parallel ripples with sawtooth crests, CO2 veil and pastel iridescence; 3 look-dev rounds: crest
+  warp must stay under ~1/4 wavelength, a second ripple set nearly parallel; look not finished.

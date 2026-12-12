@@ -55,3 +55,55 @@ STUDIED + checked against primary sources (2026-12-09):
 - TRUE: scene.cycles.rolling_shutter_type exists with NONE
 - TRUE: ViewLayer.use_pass_vector exists (needed by Vector Blur; disabled while motion blur is on)
 - TRUE: In 5.x Vector Blur settings are input sockets (Samples, Shutter), not node properties
+
+# Tested on our own renders (moved from SKILL.md v0.30.0)
+
+## 3u. 24 fps on phone screens: judder and safe motion speeds (study 10, 2026-12-12)
+STUDIED: Chapiro, Atkins, Daly 2019 (ACM TOG 38(5) 142, Dolby): pans of 17/11/7/5 s across the screen = 2/3/4.7/6.6
+deg/s at 3 picture heights; frame rate is the strongest judder factor, then luminance and speed (brighter = more
+judder); contrast 0.5-0.95 and shutter angle 0/180/360 deg were NOT significant for the judder score; a 7-s pan at
+24 Hz and 2.5 cd/m2 mean was their upper bound of acceptable cinema judder. RED/Sony rule: one frame width per >= 7 s.
+Android players switch the screen rate only when seamless (Media3 default), so a 60 Hz phone shows 24 fps as 3:2.
+How the YouTube app handles 24 fps on phones: no official source (unknown).
+TESTED (own simulation + measurement):
+- Refresh maths (eye tracking a pan of v px per frame): 48/120/144 Hz hold every frame evenly (error 1.0 v, 0 % below
+  20 Hz); 60 Hz (3:2) 1.2 v with 21 % of the error power as a 12 Hz stutter; 90 Hz (4,4,4,3) 1.2 v, 13 % as a 6 Hz beat.
+  30 fps divides 60, 90 and 120 Hz evenly; 24 fps divides only 48, 120 and 144.
+- pipeline/tools/motion_judder.py (copy: scripts/motion_judder.py; phase correlation, whole frame + 4x6 blocks, p90,
+  stretches >= 0.5 s) read a synthetic 8 px/frame pan as 8.0. Limits in frame-width terms: SOFT = width/(7 x fps)
+  (6.4 px/fr on a 1080-wide Short, 11.4 on 1920), HARD = 2.5 x SOFT (16 px/fr = 4.7 deg/s on a phone at 30 cm).
+- 11 of our Shorts: tripod timelapses (black hole near the Sun, Tanis) never pass HARD; the risky shots are a fast
+  zoom into a star field (SN 1054: sharp stars jump 15-80 px/fr for 2.6 s), a star field turning ~16 px/fr (Pluto
+  end) and old flights (dust devil 58-78 px/fr for 12 s, comet 20-49 px/fr).
+Rules:
+- Keep sustained motion (>= 0.5 s) under SOFT; flashes, cuts and whips do not count.
+- Above HARD pick one: slow it / spread it over more time; draw point sources (stars) as streaks along the motion
+  (blur = 0.5 x px/frame at 180 deg) so a still eye sees a line, not a stepping dot (our reasoning, to test on a
+  phone); or make that Short at 30 fps (comp-only cost, our plates are stills).
+- Do not relax the rule because the phone screen is small: phones are brighter than cinema.
+- Run motion_judder.py on every final next to the eyes check; CHECK = a HARD stretch exists, look at it.
+Notes: learning/2026-12-12-judder-24fps.md.
+
+## 3v. Making still volumes move honestly: the time-rate test, flow maps, cloud decks (study 11, 2026-12-12)
+STUDIED: flow maps (Vlachos, Portal 2, SIGGRAPH 2010, via Catlike Coding): slide a texture along a 2D flow field for
+one period, restart with a jump (<= 0.25) while its weight 1 - |1 - 2p| is 0, a second phase half a period later,
+per-pixel phase offsets from low-frequency noise. Variance-preserving blend (Heitz & Neyret 2018).
+TESTED (scripts/flowmap.py, numpy; eyes + motion_judder on every probe):
+- Time-rate test first: apparent motion = v / d x rate / fps x f_px. < ~0.2 px/frame reads still; 0.2 .. SOFT
+  (3u) = stream it; > ~25 px/frame = steady streaks in a long exposure (draw static) or boiling in a short one (avoid).
+  Enceladus grains (~100 m/s at ~600 m) are 9 px/frame even in real time and 400+ at our 46-670x: frozen plumes are
+  the honest picture; get the change from light, cuts, counters. Mars twilight clouds (65 km, 38 m/s) at 53x: 0.3
+  px/frame measured on 1920 (eyes: no visible change in 3 s); at 170x (dusk compressed to 8 s): 0.9 px/frame, eyes:
+  first change 0.75 s, never still > 2 s.
+- Flow map pulse (2 s, uniform flow): plain Catlike blend swings contrast 29-37 % and motion 25-29 % (the texture
+  goes soft twice a period everywhere at once); + variance-preserving blend 13-17 / 12-15 %; + uniformized noise
+  phase offsets 10-12 / 6 %. Speed set 2.05 px/frame, measured 2.14. Use both fixes.
+- Uniform wind: no flow map; slide the texture in the layer's own plane and project rays onto a spherical shell
+  (flowmap.deck_coords): clouds converge to the horizon by themselves. Keep a flow map for plumes, vortices, curtains.
+- Twilight clouds: shadow height R(1/cos d - 1) (Mars, Sun -4.5 deg: ~10 km), so 50-80 km clouds stay fully sunlit
+  through a whole dusk; their light grazes high (white), the path down to us crosses the dust (tau x airmass, blue
+  eaten most): low clouds dimmer and warmer. Look-dev 3 rounds: whole-sky iridescent fbm = oil slick; banded streets x
+  fine fbm = clouds in perspective but cotton edges; soft fbm (beta 3) with 1:6 fibres along the wind and pastel
+  colour only on thin edges within ~45 deg of the Sun = the side streaks match NASA's photos, central clumps still
+  read as cumulus. Keep a clear window around the story object (Earth as the evening star).
+Notes: learning/2026-12-12-flowmaps.md.
