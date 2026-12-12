@@ -1,0 +1,10 @@
+{
+ "dur": 30.66,
+ "fps": 24,
+ "payoff": 25.35,
+ "payoff_end": 29.56,
+ "events": {"cut": 5.0, "slowmo": 9.6, "impact": 14.1, "realtime": 15.0, "lapse": 20.0, "dust": 22.0, "card": 25.35},
+ "voice": [],
+ "glimpse_end": 5.0,
+ "labels": [[0.0, 5.0, "time-lapse x20"], [9.6, 14.4, "slowed down x100"], [15.0, 20.0, "real time"], [20.0, 31.66, "time-lapse x20"]]
+}

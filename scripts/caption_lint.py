@@ -2,14 +2,14 @@ r"""Caption lint for voiceless Shorts (owner 2026-12-12: no narration, captions 
 
 usage: python -I caption_lint.py CAPS.json [--beats beats.json] [--hit T ...] [--dur D]
 
-Why (learning/2026-12-12-voiceless-shorts.md):
+Why (study note learning/2026-12-12-voiceless-shorts.md, a project file, not bundled; rules: references/shorts.md 1c):
 - Eye tracking (Szarkowska & Gerber-Moron 2018, PLoS ONE): with a subtitle on screen viewers spend ~40-60 % of its
   display time reading it, i.e. NOT looking at the picture. Comprehension was the same at 12, 16 and 20 cps; slow
   subtitles were RE-READ (2 of 3 at 12 cps vs 1 in 5 at 20 cps). So: enough time to read once, then get out of the way.
 - Same-language captions: up to ~15 cps (180 wpm) is the broadcast norm; 17-20 cps works for fluent readers, but our
   feed is international (many non-native English readers) -> aim <= 15 cps, never above 17.
-- The picture must own the big moments: no caption may START or CHANGE in the 1.5 s after a hit, and some seconds of
-  the Short should be text-free so the spectacle is watched, not read.
+- The picture must own the big moments: no caption may START or CHANGE from 0.5 s before a hit to 1.0 s after it
+  (HIT_LEAD, HIT_FREE below), and some seconds of the Short should be text-free so the spectacle is watched, not read.
 
 Checks per caption: cps (chars incl. spaces, no newlines / display s), lines <= 3, the widest line measured in pixels
 with film_finish's own font (Segoe UI Semibold 56 px at 1080 wide; wider than 1000 px gets shrunk = WARN), display >= 1.2 s,
@@ -46,6 +46,9 @@ def line_px(lines):
 
 
 def main(argv):
+    if not argv or argv[0].startswith("-"):
+        print(__doc__)
+        return 2
     caps = json.load(open(argv[0], encoding="utf-8"))
     hits, dur = [], None
     if "--beats" in argv:

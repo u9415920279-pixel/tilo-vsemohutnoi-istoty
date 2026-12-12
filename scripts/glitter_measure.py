@@ -4,7 +4,9 @@ elevation, deg), cam_z (m), optional shore_y.
 
 usage: python -I glitter_measure.py <plate.npy> <plate.json> [wind_m_s=3]
 Prints: horizon row, water rows, mirror-point row, the glitter's full width at half maximum (px and deg) at that row
-and the Cox-Munk prediction FWHM = 270 deg * sigma * sin(h), sigma = per-axis rms slope (water-ice study R11, R13).
+and the Cox-Munk prediction FWHM = 270 deg * sigma * sin(h), sigma = per-axis rms slope (water-ice study R11, R13:
+ids of the original study note, which is not bundled; the tested rule is references/camera-finish.md 3d and the
+block "TESTED in our renders" of references/water-ice.md).
 """
 import json
 import math

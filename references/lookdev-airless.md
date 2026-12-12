@@ -1,10 +1,11 @@
 # Look-dev cases: airless ground, sunrise without air, ejecta as a dust medium
 
-Read when: airless bodies (Moon, Mercury, asteroids), grazing Sun, corona/zodiacal light, impact ejecta, moving body over plates.
-Moved verbatim from SKILL.md v0.30.0 (2026-12-12); section numbers kept, so old
-cross-references like "section 3d" still point here. Sections:
+Read when: airless bodies (Moon, Mercury, asteroids), grazing Sun, corona/zodiacal light, eye-glare veil, impact ejecta, moving body over plates; also a ground-POV event on Earth WITH air (3x).
+History: moved verbatim from SKILL.md v0.30.0 on 2026-12-12; section ids were kept, so a bare "section 3d" anywhere in this skill means the section with that id (the core's index says which file holds it).
+Sections:
 - 3h. Airless cratered ground at a grazing Sun (study + numpy exercise for a Mercury Short, 2026-12-10)
 - 3i. Sunrise without air: corona + zodiacal light, eye glare, the horizon as an occulter (2026-12-10)
+- 3x. A ground-POV event on Earth WITH air: skyline elevation, Sun lamp against Sky Texture, grass, witness, flash comp (Tunguska look-dev, 8 probes, 2026-12-10)
 - 3s. Ejecta as a sunlit dust medium; a moving body over static plates (DART hybrid, 7 comp rounds, 2026-12-11)
 
 ## 3h. Airless cratered ground at a grazing Sun (study + numpy exercise for a Mercury Short, 2026-12-10)
@@ -26,7 +27,7 @@ TESTED (numpy heightfield, 3 look-and-fix rounds against low-Sun orbital imagery
 - At Sun 1 deg ~80 % of a cratered plain is in shadow, at 3 deg ~50 %, at 8 deg ~20 %: at sunrise only rims and crests
   light up first; that IS the shot.
 
-- TESTED in Blender (ground POV 1.7 m, 20 deg lens into a 0.6-6 deg Sun, 7 probes of 25 s each at 540x960):
+- TESTED in Blender (ground POV 1.7 m, 20 deg lens into a 0.6-6 deg Sun, 7 probes of 25 s each at 540x960; all tested render costs in one list: references/blender.md 3):
   - A view-adapted grid (log-spaced along the view, ~1400 x 520, wedge a few degrees wider than the lens) over a
     far (6 km, ~3 m/px) + near (400 m, ~0.2 m/px) heightfield, both bicubic-upsampled, with the planet's curvature.
   - Pick the camera spot by search (near-field horizon < 0.15 deg, far rim 0.3-0.8 deg, a notch ahead): our first
@@ -41,6 +42,18 @@ TESTED (numpy heightfield, 3 look-and-fix rounds against low-Sun orbital imagery
     2 cm bevel WITH clamp_overlap=True: without it, short hull edges shoot thin black needles across the frame.
 
 ## 3i. Sunrise without air: corona + zodiacal light, eye glare, the horizon as an occulter (2026-12-10)
+Which eye-glare veil where (added 2026-12-12; a list of the TESTED numbers below, each with its case; the veil is
+the share of Stiles-Holladay L_veil = 10 E / theta_deg^2 that is drawn into the picture):
+- 1-3 %: the numpy prototype (rounds 2-4), a 5 deg frame where full-strength glare erased the rim silhouette.
+  CORRECTED for a risen Sun over an airless sky by the next two lines.
+- <= 0.05 %: the Mercury comp (5 beats judged by eye), risen Sun over an airless black sky, the physical theta^-2
+  falloff (0.6-2 % made fog).
+- 0.025 % with a theta^-3 falloff: the Mercury animation 1080x1920, half-risen Sun; the latest of the three, so the
+  one to start from on an airless world. On the ground weight it to ~10 % in bead frames, back to 100 % as the disc
+  clears.
+- 1 % (0.10 E / theta^2): Pluto's point Sun over a thin blue haze, a sky with air: lookdev-skies 3m.
+La in this section = the adaptation luminance in cd/m2 (the level the eye is taken to be adapted to); the targets
+used in each case are in lookdev-skies.md, table "Eye adaptation targets used in the cases".
 STUDIED (LADEE star-tracker sunrise 2014; Apollo 17 sunrise sketches; F-corona review arXiv 2202.11533):
 - Before an airless sunrise the first light is the coronal + zodiacal light (CZL), lenticular, along the ecliptic;
   LADEE saw NO rays or horizon glow (the Apollo-sketch features), so draw CZL only.
@@ -65,13 +78,16 @@ TESTED (numpy prototype in radiance units of the solar disc, B_sun ~ 1.6e9 cd/m2
   at the glow); the La^-0.735 night slope only below ~10 cd/m2, ~0.95 above (else any frame with the Sun is white).
   Near the Sun the CZL is a broad dome, not a narrow cone. Compute glare from the VISIBLE photosphere (centroid +
   equivalent radius), never from a hidden centre. Full-strength eye glare whites out a 5 deg frame and erases the rim
-  silhouette: scale it to 1-3 % (a squint) for the picture. A global tone curve turns the inner corona into a white
+  silhouette: scale it to 1-3 % (a squint) for the picture (CORRECTED by the Mercury comp and animation below, same
+  section: 1-3 % held only for these prototype stills; with a risen Sun over the airless sky 0.6-2 % made fog, use
+  <= 0.05 %, and theta^-3 at 0.025 % in animation). A global tone curve turns the inner corona into a white
   blob: give it its own log/local exposure (as we do for planet discs) and a ~2 deg lens for prominences and beads.
 
 - TESTED (Mercury comp, 5 beats judged by eye, 12-10): plate x E_disc (the lamp of strength 1 gives a cos i / pi)
   + sky radiances x B_sun, then the eye:
   - Leave black ground OUT of the adaptation mean (a 1e-4 floor dragged La 4x down and greyed the dawn sky).
   - Risen Sun: picture veil <= 0.05 % of Stiles-Holladay; 0.6-2 % turned the airless sky and the shadows into fog.
+    (Scope: the stills of this comp, theta^-2 falloff. The animation below refined it to theta^-3 at 0.025 %.)
   - Local adaptation (geometric-mean blur ~0.5 deg) only DARKENS: La_loc = sqrt(La_loc^2 + La^2); a plain local mix
     lifted the dark sky to grey, a hard max left a ring.
   - A smooth corona reads as "the Sun is about to rise"; ~26 random angular cosines (k 18-140) as fine radial rays
@@ -89,9 +105,19 @@ TESTED (numpy prototype in radiance units of the solar disc, B_sun ~ 1.6e9 cd/m2
     the Sun; the local-adaptation blur at 1/4 size (3 s -> 0.2 s). Check every refactor pixel-identical first.
   - Cross-fade Sun plates by altitude only between close neighbours (every 0.05 deg near the rim, ~7 % steps in
     the climb): with sparse plates the ground lit at the half-Sun level leaked into the bead frames.
+    (This is the TESTED answer to the STUDIED bullet "Moving sun" of render-eng.md, "keyframe plates every step <=
+    the sun's diameter": while the limb crosses a rim one Sun diameter between plates was far too sparse.)
   - Story words vs light: as the Sun climbs, shadows SHORTEN and retreat from the viewer; what races toward you is
     the light front off the rim ("sunlight sweeps toward you", not "shadows race toward you").
 
+- The Tunguska look-dev (a scene WITH air: skyline elevation, Sun lamp against Sky Texture, seeing water below a bank,
+  grass, witness, flash comp) sat here until 2026-12-12; it is now section 3x below, no word changed.
+
+## 3x. A ground-POV event on Earth WITH air: skyline elevation, Sun lamp against Sky Texture, grass, witness, flash comp (Tunguska look-dev, 8 probes, 2026-12-10)
+Moved here on 2026-12-12 from the end of 3i, word for word: an Earth forest, a river, Sky Texture and a seated witness
+are not an airless case, and the title "Sunrise without air" does not lead to them. Search words: sun strength with Sky
+Texture, flat grey scene with no shadows, skyline or treeline hides the event, water below a bank, grass, witness,
+airburst, flash.
 - TESTED (Tunguska look-dev, 8 probes, 2026-12-10):
   - Check the SKYLINE ELEVATION before building a ground-POV event scene. An 18 m forest edge 90 m away stands
     10 deg high and hid a 6.8 deg airburst. Keep skyline depression/elevation < event elevation - 3 deg: push the
@@ -107,6 +133,12 @@ TESTED (numpy prototype in radiance units of the solar disc, B_sun ~ 1.6e9 cd/m2
     1/5 of the frame away from the head.
   - Flash comp: put the scattered glow only where the light pass has alpha 0 (the sky). A veil over everything
     erased the witness, who should go to silhouette.
+- See also (pointers, nothing new): the Sun lamp number has two scopes. TESTED here: Sun 100 against Sky Texture
+  (multiple scattering) at strength 1, Sun 27 deg up, direct:diffuse ~3.5:1. STUDIED from the Blender source
+  (planets-sky.md): a matching Sun lamp ~134 for the default sky with the Sun 45 deg up. Cycles units measured in
+  Blender 5.3 (a Sun lamp of strength 1 lights a white diffuse plane to 1/pi): lookdev-skies 3g. Sun `energy` is
+  W/m2: volumes.md. The comp-speed lesson from the same Tunguska comp (bounding boxes, map_coordinates) is in
+  lookdev-skies 3j.
 
 ## 3s. Ejecta as a sunlit dust medium; a moving body over static plates (DART hybrid, 7 comp rounds, 2026-12-11)
 TESTED on analytic stand-in plates (the Blender plates were still queued); the physics part is STUDIED:

@@ -1,8 +1,8 @@
 # Facts: how numbers and claims are checked
 
 Read when: writing any number, superlative or claim on screen or in a description.
-Moved verbatim from SKILL.md v0.30.0 (2026-12-12); section numbers kept, so old
-cross-references like "section 3d" still point here. Sections:
+History: moved verbatim from SKILL.md v0.30.0 on 2026-12-12; section ids were kept, so a bare "section 3d" anywhere in this skill means the section with that id (the core's index says which file holds it).
+Sections:
 - 6. Facts
 
 ## 6. Facts
@@ -29,3 +29,10 @@ cross-references like "section 3d" still point here. Sections:
 - STUDIED-free check: a "real" system usually breaks the movie cliche - Kepler-16's second sun gives 1.6 % of the visible
   light (a red spark, not twin suns); Proxima b is probably locked (no sunrise at all). Compute brightness ratios before
   drawing two equal suns or a sunset on a locked planet.
+- Pointer, TESTED (black hole Short; the case and its numbers are in references/camera-finish.md 3l): the crowded
+  myth "your friend freezes at the horizon forever" is not what a ray tracer shows. The direct image slips inside the
+  shadow edge, reddens and fades, and a second image (light round the far side) appears later: "You'll see them
+  twice" is new AND correct. Trace the view before repeating a popular picture of it.
+- Pointer, TESTED (references/camera-finish.md 3d): the ending and the on-screen clock are claims too. When the clock
+  is on screen, every frame's brightness must fit its clock time; a "glimpse of the end" at frame 0 inherits any
+  error in the ending (our first black-hole cut showed a 730-Sun flash 2 h after the tear; the physics needs ~6 h).

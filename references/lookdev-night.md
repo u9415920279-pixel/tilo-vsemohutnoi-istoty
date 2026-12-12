@@ -1,8 +1,8 @@
 # Look-dev cases: night skies, a new point source, a historical sky, compression-proof stars
 
-Read when: night skies, a naked-eye event, a sky lit by a new star, a telescope zoom, starfields that must survive YouTube.
-Moved verbatim from SKILL.md v0.30.0 (2026-12-12); section numbers kept, so old
-cross-references like "section 3d" still point here. Sections:
+Read when: night skies, a naked-eye event, a sky lit by a new star, a telescope zoom, banding in dark scenes (held grain, CAMBI), stars that must survive YouTube.
+History: moved verbatim from SKILL.md v0.30.0 on 2026-12-12; section ids were kept, so a bare "section 3d" anywhere in this skill means the section with that id (the core's index says which file holds it).
+Sections:
 - 3n. A naked-eye asteroid crossing a night sky (Apophis 2029 look-dev, 9 test frames, 2026-12-11)
 - 3o. A night lit by a new point source (nearest-star black-hole look-dev, 2 comp rounds, 2026-12-11)
 - 3p. A historical sky, a crescent beside a dazzling star, a telescope zoom (1054 supernova look-dev, 2026-12-11)
@@ -32,13 +32,22 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
   g 0.72) gives B/R 1.1-1.35 within 45 deg of the source and ~2.2 at 75-105 deg; a frame that looks toward the source
   came out grey. Colour the LIGHT by the source's spectrum, not only the sky model: a ~25,000 K flare (TDE_RGB
   0.82/0.95/1.35, B/R 1.65) multiplies sky, sky-on-ground and direct light, and only then the night turned blue.
+  (This is the test of the STUDIED "tint in the comp" line of tde-look.md; that note's colours are for 30 kK, this
+  comp used ~25,000 K.)
 - TESTED: for "night turns bright" stories keep a night exposure: expo ~ La^-0.80 (not the eye's ~0.69). From 2e-4 to
   1,700 cd/m2 the sky goes from near-black to a mid slate blue (display ~0.3), never to grey day; day shots keep 0.69.
+  (La = the adaptation luminance in cd/m2; targets by case: lookdev-skies.md, table "Eye adaptation targets used in
+  the cases".)
 - TESTED: a sky that is linear in the source's illuminance (bh_sky.point_sky) is computed once per view at 1 lux and
   scaled per frame; the static star layer too. Only the point, its glare and the lake mirror change per frame.
+  (bh_sky is a helper script of that video: project file, not bundled.)
 - TESTED (bug, 215 px in one view): Lanczos-resized mask plates ring below 0 at edges; a distance channel divided by a
   near-zero mask sum then gives exp(+huge) = inf and NaN pixels (black specks on cloud edges in JPEG). Clip every
   resized mask to [0, 1] and distances to >= 0, or resize masks bilinear; check np.isfinite on the first HD frame.
+  (CORRECTED 2026-12-12 by camera-finish 3l, Tanis seiche: "or resize masks bilinear" is NOT a fix. DATA plates
+  (distance, class masks, ids) are resized with NEAREST only, never Lanczos or bilinear: interpolation blended a
+  3 m stem's distance with the 200 m bar behind it. Only colour plates are filtered. The clip to [0, 1], distances
+  >= 0 and the np.isfinite check on the first HD frame stay.)
 - TESTED: a still lake = the composited image mirrored about the horizon, sampled at the projected mirror direction
   (exact for distant land and sky), times Schlick Fresnel (0.02 + 0.98 (1 - sin|alt|)^5), plus 2 px of anisotropic
   ripple noise (finer toward the far shore). The specular point itself is often off frame: at 36 deg up with a frame
@@ -49,7 +58,7 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
 - TESTED (probe v1, a lake under far mountains): a ridged-noise range (5 octaves, amplitude near the hero spires'
   height) rendered as a picket fence of equal teeth, doubled by the lake mirror. Check the horizon silhouette BEFORE
   Blender: for each azimuth take the max elevation angle over the far distances of relief() minus the curvature drop
-  (scripts in the video folder: skyline.py, numpy only, seconds per variant). Fix that worked on the silhouette: fewer
+  (scripts in the video folder: skyline.py, numpy only, seconds per variant; project file, not bundled). Fix that worked on the silhouette: fewer
   ridged octaves at a lower frequency, a broad azimuth envelope (0.65-1.0) for massifs and saddles, and only 2-3 hero
   spires, grouped, not evenly spaced. (Render check pending.)
 
@@ -106,9 +115,21 @@ TESTED (synthetic sky + 2 real chunks, encoded like YouTube: H.264 3 Mbit/s and 
   5.5 -> 1.4 and 4.5 -> 0.8 (H.264), 12.4 -> 5.8 (VP9), keeping 83-90 % of the stars.
   Recipe: rms 2.5 levels, 1.5 px clumps (gaussian), weight max(4L(1-L), 0.35), new pattern every 12 frames, TPDF
   dither, round (do not truncate).
+  `scripts/held_grain.py` applies this recipe to a file or, imported, to float frames; `scripts/av_check.py --cambi` measures the banding after a YouTube-like encode.
+  As the two scripts do it: one grain pattern added equally to R, G and B (a luma grain, no chroma grain), L = the
+  Rec.709 luma of the display-referred frame; TPDF dither of +-1 level; the CAMBI test encodes are H.264 3 Mbit/s
+  (--vp9 adds VP9 2 Mbit/s), --len seconds (default 10) from --at; the target is CAMBI < 5 on H.264; it needs an
+  ffmpeg built with libvmaf (without it the check says "not measured").
+  Commands, from the scripts' own usage lines:
+  python -I scripts/held_grain.py IN.mp4 OUT.mp4 [--from SECONDS] [--rms 2.5] [--clump 1.5] [--hold 12] [--floor 0.35]
+  python -I scripts/av_check.py VIDEO --cambi [--at SECONDS] [--len SECONDS] [--vp9]
+  This section is the tested grain rule for a dark sky that must survive the encode. Other grain numbers in the
+  skill are general finish grain or STUDIED advice and do not replace it: camera-finish 3a (sigma ~0.9-1.6 px),
+  grade.md (>= 0.5 code sigma; 2-4 codes), values-color.md ("dither or add grain").
 - Held grain needs a locked camera; on a moving shot the still pattern slides like a dirty window (move it with the
   background or use a brighter grade instead).
+  (A 2D push in post: add the held grain BEFORE the push so that it moves with the picture, long-video 3r++.)
 - A dark lift bands less on VP9 (2.4) but turned a deep red aurora pink and the sky milky grey: a lift is a grade
   decision checked by eye, not a codec fix. Beauty first: no lift on that chapter.
 - Prove test variants differ (cmp / hash) before reading a table: a branch bug gave two "different" rows identical
-  files. Notes: learning/2026-12-12-dark-scenes.md.
+  files. Notes: learning/2026-12-12-dark-scenes.md (project file, not bundled).

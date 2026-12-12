@@ -1,5 +1,9 @@
 """Make still volumes move in a numpy comp: tileable noise, two-phase flow-map advection, a cloud deck projected from
-the ground (study 11, 2026-12-12, learning/2026-12-12-flowmaps.md).
+the ground (study 11, 2026-12-12; the note learning/2026-12-12-flowmaps.md is a project file, not bundled; rules:
+references/motion.md 3v).
+
+usage: import flowmap (put scripts/ on sys.path)     |     python -I flowmap.py  = self-test (prints the contrast
+       swing of four blend variants; the variance-preserving ones must pulse less than the plain one)
 
 First decide whether the motion is real at the shot's time rate (the stream / blur / still test):
     px_per_frame = v / d * rate / fps * f_px        (v speed m/s, d distance m, rate = timelapse factor, f_px focal in px)

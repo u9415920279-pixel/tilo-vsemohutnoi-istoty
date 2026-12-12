@@ -8,6 +8,9 @@ r"""frame_critic.py - measure a frame's value and colour structure against the r
 --caption-band  rows (fractions) to ignore, e.g. burned-in captions
 Per frame: one line per rule with PASS / WARN / FAIL and the fix. Runs on 8-bit PNG/JPG at 480 px (< 2 s).
 Reference medians (24 film/painting frames in the study): range 75 L*, peak contrast ratio 10.6, area 5 %.
+The thresholds are listed as a table in references/values-color.md ("Rule table"); change both together.
+It is a defect check, not a forecast: across 28 Shorts these numbers did not predict who stayed. A deliberate
+one-hue frame (a red-giant sky) fails R12 on purpose; say so in the QA note instead of desaturating it.
 """
 import argparse
 import json
@@ -142,14 +145,15 @@ def critic(path, subject=None, mode="short", horizon=None, caption_band=None):
     if m.sum() > 20:
         hist = np.bincount((hue[m] // 30).astype(int) % 12, weights=C[m], minlength=12)
         pair = max(hist[i] + hist[(i + 1) % 12] for i in range(12)) / max(hist.sum(), 1e-9)
-        rule("R13", pair >= 0.85, pair >= 0.75, f"hue unity: top two adjacent 30-deg bins {pair * 100:.0f} % of chroma "
-             f"(>= 85; refs 95.5)")
+        # the rule is >= 55 % always and >= 85 % only for a one-hue mood shot; it is STUDIED, so it never FAILs
+        rule("R13", pair >= 0.55, True, f"hue unity: top two adjacent 30-deg bins {pair * 100:.0f} % of chroma "
+             f"(>= 55 always; {'reaches' if pair >= 0.85 else 'below'} the 85 of a one-hue mood shot; refs 95.5)")
     if mode == "short" and box:
         sx0, sy0, sx1, sy1 = 48 / 1080, 288 / 1920, 888 / 1080, 1248 / 1920
         ok = box[0] / W >= sx0 and box[1] / H >= sy0 and box[2] / W <= sx1 and box[3] / H <= sy1
         rule("R17", ok, False, f"subject box inside the Shorts safe area x 0.04-0.82, y 0.15-0.65")
     if horizon is not None and mode == "short":
-        rule("R18", 0.55 <= horizon <= 0.65, 0.5 <= horizon <= 0.7, f"horizon at {horizon:.2f} of height (0.55-0.65)")
+        rule("R18", 0.55 <= horizon <= 0.70, 0.5 <= horizon <= 0.75, f"horizon at {horizon:.2f} of height (0.55-0.70)")
     if mode != "night":
         rule("R22", p50 >= 25, p50 >= 18, f"median {p50:.0f} L* (>= 25 unless truly night)")
     sheet = None

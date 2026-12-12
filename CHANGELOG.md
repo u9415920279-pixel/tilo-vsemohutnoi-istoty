@@ -83,3 +83,18 @@
   warp must stay under ~1/4 wavelength, a second ripple set nearly parallel; look not finished.
 - 1.2.0 (2026-12-12): long-video 3r++ say-see means meaning, not only timing (Enceladus spray vs E ring) + picture fixes after render (post_long.py: push anchored on the label, held grain before the push, tracked tags); camera-finish 3d: ffmpeg 9 drops -color_primaries/-color_trc after a filter chain, fix with setparams or h264_metadata.
 - 1.2.1 (2026-12-12): long-video 3r++: swscale accurate_rnd+full_chroma_int on every yuv<->rgb trip (-1.27 Y levels without it, measured).
+- 2.0.0 (2026-12-12): rebuilt as "Тіло всемогутньої істоти" (Body of an Almighty Being; name and folder
+  `tilo-vsemohutnoi-istoty`). The core is now a body map (organ -> job -> reference files -> scripts -> companion
+  skills and agents) with the workflow, corrected top rules and an honest index. Three independent audits (42
+  findings) and five cold test drives (52 friction points) were applied to all 23 reference files by four patch
+  agents, each checked by a second agent, under one law: nothing learned may be lost. `scripts/skill_lint.py
+  --against` the 1.2.1 copy: every one of 5103 numbers is still present; labels TESTED 115 -> 194, CORRECTED 2 -> 25.
+  New references: troubleshoot.md (57 symptoms, each with cause, fix and where the rule lives) and commands.md
+  (tested ffmpeg, ffprobe, Blender, loudness and check commands; the order of steps of a Short and of a long
+  video). New scripts: av_check.py (the encoded file: colour tags, size, loudness, true peak, banding by CAMBI
+  after a YouTube-like encode), held_grain.py, saysee.py, loudnorm.py, skill_lint.py, hold_awake.ps1; trap_check.py
+  got a voiceless mode; selftest.py grew from 18 to 30 checks. New assets/plan-template/ (a working beats.json,
+  caps.json and music.json with every key explained). In the references: a new section 3x in lookdev-airless (the
+  with-air Tunguska case moved out of the airless sunrise), the rule table R1-R22 in values-color, a table of
+  eye-adaptation targets and the Io eclipse facts and story-time map in lookdev-skies, the narration recipe as run
+  and the order of sound steps for a long video in sound-voice, the Modern Standby rule in camera-finish 3l.

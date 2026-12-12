@@ -1,13 +1,16 @@
 # Small human and astronaut figures in landscapes
 
-Read when: a person or astronaut appears in a shot (2D or Blender), or a scale cue is needed.
-Moved verbatim from SKILL.md v0.30.0 (2026-12-12); section numbers kept, so old
-cross-references like "section 3d" still point here. Sections:
+Read when: a person or astronaut appears in a shot (2D with scripts/figure2d.py, or Blender), a scale cue is needed, or a figure does not read (size, background, proportions, pose).
+History: moved verbatim from SKILL.md v0.30.0 on 2026-12-12; section ids were kept, so a bare "section 3d" anywhere in this skill means the section with that id (the core's index says which file holds it).
+Sections:
 - 2. Small human figures in landscapes
 
 ## 2. Small human figures in landscapes
 - TESTED (2D test on a Mars frame): a 29 px figure reads only against the brightest haze band; in front of rocks
   it vanishes even at 58 px. Background beats size.
+  So the scale-cue size rule (>= 2.5 % of frame height = 48 px of 1920, STUDIED, references/camera-finish.md 3a+)
+  is necessary, not sufficient: 58 px is 3.0 % (58 / 1920) and still vanished. First give the figure a background
+  it reads against (the brightest haze band, or the sky), then check the size.
 - TESTED (owner feedback "monsters"): ball head on a thin neck + stick limbs + square shoulders = alien/robot.
   Use: head ~1/7.5 of height (0.23 m of 1.75 m), neck hidden, sloped shoulders, tapered limbs, hands and feet.
 - TESTED: gaps of light (arms 10-15 deg off the body, legs apart) make the silhouette read as a person.
@@ -40,3 +43,6 @@ cross-references like "section 3d" still point here. Sections:
   bundle is better only for figures larger than ~150 px.
 - Camera maths: with a 24 mm lens on a 36 mm sensor at 1920 px frame height, a 1.75 m figure 1.5% of frame
   height (29 px) stands ~77 m away.
+  (Arithmetic: f_px = 24 / 36 x 1920 = 1280, distance = f_px x height / px = 1280 x 1.75 / 29 = 77 m. The 2.5 %
+  cue, 48 px, stands 1280 x 1.75 / 48 = 47 m away. f_px rule: references/values-color.md; other lenses:
+  references/motion.md 3v. Layout of a Short, figures inside y 0.15-0.65: references/camera-finish.md 3a+.)

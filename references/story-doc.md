@@ -1,20 +1,23 @@
 # Story and documentary narration
 
-Studied 2026-12-09 (one study agent, then a sceptic checked every rule against primary sources: 6 of 22 confirmed as written, 7 corrected - the corrected wording is used here - 9 left marked unverifiable). "(to test)" = not yet tried in our own pipeline; rules that worked in our renders move to SKILL.md section 3d as TESTED.
+Read when: writing or checking narration for a long video or an older narrated Short (anchoring lines to shots, numbers, bridges, picture length).
+Studied 2026-12-09 (one study agent, then a sceptic checked every rule against primary sources: 6 of 22 confirmed as written, 7 corrected - the corrected wording is used here - 9 left marked unverifiable). "(to test)" = not yet tried in our own pipeline. When a rule here was later tested in our own work, its line carries a pointer to the topic file that holds the tested version; the tested version wins.
+Ids such as R8, T1 or "Recipe B" are ids of the original study note (a project file, not bundled). The checks that scripts/frame_critic.py really runs are listed in references/values-color.md, "Rule table".
 
 STUDIED + checked against primary sources (2026-12-09):
-- Anchor each narration line to the shot it plays over: name what the eye is on, then add cause, scale, time or consequence. Never caption the obvious word for word. Audio-video redundancy raises recall of the narration. [Drew & Grimes 1987; Brosius et al. 1996; Mayer & Anderson 1991]
+- Anchor each narration line to the shot it plays over: name what the eye is on, then add cause, scale, time or consequence. Never caption the obvious word for word. Audio-video redundancy raises recall of the narration. [Drew & Grimes 1987; Brosius et al. 1996; Mayer & Anderson 1991] (TESTED on Long #1, see references/long-video.md 3r++: the picture may lead its word by up to 3 s and never lag it by more than 1 s; check with scripts/saysee.py)
 - One quantity per sentence. A second number only restates the same quantity in a home unit (30 deg = 55 full Moons); a consequence number gets its own sentence. Round unless the exact figure matters. [NPR Training; UF/IFAS AEC531]
 - Bridge skies and beats causally (but/so/because), not 'and then'. 'Farther out' or 'Then...' is still a sequence. Causally linked events are recalled better and judged more important. [Trabasso & van den Broek 1985]
 - Say 'you' in every standing-there line (body, shadow, feet). Conversational style helps learning (d 0.30 retention, 0.54 transfer; fades in lessons over 35 min). 3 per 100 words is a lint warning, not a gate. [Ginns et al. 2013 meta-analysis]
-- Mean sentence 10-12 words, none over 20. This fits our TESTED 9-13-word TTS rule. [own TTS test; UF/IFAS AEC531]
+- Mean sentence 10-12 words, none over 20. This fits our TESTED 9-13-word TTS rule (references/sound-voice.md 4). [own TTS test; UF/IFAS AEC531]
 - At least one concrete, body-level image per sky (blanket, sand under your feet, razor-edged shadow, 40 m jump). Concreteness strongly predicts comprehensibility (r about .85, written passages). [Sadoski et al. 2000]
 - No wpm target: hits narrate at 114-150 wpm over the span, and comprehension barely drops below about 250 wpm. [Foulke & Sticht 1969; measured on 6 hits]
 - Picture length per segment = (words / 2.7 w/s) / fill, fill 0.80-0.85, with reveal holds (2 s or more) inside the voice-free share. Example: 920 words -> 6.7-7.1 min. [arithmetic] (to test: measure fill on the final mix)
 - Evergreen wording: no 'this month' or 'right now'. The 2026 Geminid peak falls on the night of Dec 13-14. [IMO 2026 calendar]
-- Shorts sentence 1 = the claim, never an instruction. Voice starts at 0.1-0.3 s. Ending by 2.5 s allows at most 7 words at 3 w/s; a 9-word claim ends by about 3.3 s. Count the words. [own analytics: concept/sound openers 17-29%; arithmetic]
-- Shorts: end on a loop (the last line flows into line 1, or the frame-0 image returns). Loop endings got 115-155% APV vs 58-96% for others. That is a correlation, so judge on engaged views and APV, because views count every replay since 2025-03-31. [own analytics; YouTube notice 2025-03-31]
-- Shorts word budget: 25-33 s at 2.9-3.1 w/s minus 4-5.5 s of holds = 60-85 words, one number per sentence. [arithmetic] (to test: re-measure the Shorts voice rate)
+- Scope of the three Shorts lines below (owner's decision, 2026-12-12): new Shorts carry no narration; long videos keep it. The narration rules of this note apply to long videos and to the older narrated Shorts. For a voiceless Short the captions carry the claim, the numbers and the loop: references/shorts.md 1c (captions) and 1b (gate, loop).
+- Shorts (narrated ones) sentence 1 = the claim, never an instruction. Voice starts at 0.1-0.3 s (the aim; references/shorts.md 1b and scripts/trap_check.py pass a first word up to 0.5 s). Ending by 2.5 s allows at most 7 words at 3 w/s; a 9-word claim ends by about 3.3 s. Count the words. [own analytics: concept/sound openers 17-29%; arithmetic]
+- Shorts: end on a loop (the last line flows into line 1, or the frame-0 image returns). Loop endings got 115-155% APV vs 58-96% for others. That is a correlation, so judge on engaged views and APV, because views count every replay since 2025-03-31. [own analytics; YouTube notice 2025-03-31] (CORRECTED by references/shorts.md 1b, 14 own Shorts, 2026-12-11: "the frame-0 image returns" is not enough; a pixel match of the last and first frame did not go with % viewed (rho +0.19, p 0.52), and the 155 % Short had a question loop, no pixel loop. Build the loop in the story: the last line, or the last caption of a voiceless Short, runs into the first.)
+- Shorts (narrated ones) word budget: 25-33 s at 2.9-3.1 w/s minus 4-5.5 s of holds = 60-85 words, one number per sentence. [arithmetic] (to test: re-measure the Shorts voice rate)
 - Spine answers must agree with the ending line: check every answer against the closing sentence before narrating. [logic check]
 
 ## Also found by the sceptic (not in the first note)
@@ -25,7 +28,7 @@ STUDIED + checked against primary sources (2026-12-09):
 - R2's picture-length formula counts the holds twice: v4 needs about 6.7-7.1 min, not 7.2-7.6, and Mars needs 51-55 s, not 59.6. R19's own example line (11 words) breaks its 7-9-word cap, and 9 words cannot finish by 2.5 s at 3 words/s.
 
 ## Exercises (pass or fail from one picture)
-- E1 Picture-cue sheet (Mars): On one page of thumbnails beside lines on a time ruler: no line names anything visible in its thumbnail, every line adds cause/scale/time, and the voice covers ≤80% of the ruler
+- E1 Picture-cue sheet (Mars): On one page of thumbnails beside lines on a time ruler: every line names what the eye is on in its thumbnail and then adds cause/scale/time (CORRECTED: the first note asked for "no line names anything visible in its thumbnail, every line adds cause/scale/time", which is the pre-sceptic R6; the anchor rule at the top of this note and the TESTED say-see rule in references/long-video.md 3r++ ask the opposite; still never caption the obvious word for word), and the voice covers ≤80% of the ruler
 - E2 Bridge drill: 7 openers, 0 ordinals, each ≤13 words, each points back to the previous answer or ahead to the next danger
-- E3 Shorts loop: The last line + the first line read as one grammatical sentence; line 1 is ≤9 words and holds the claim; one 'but' falls between 12 and 18 s on the timing sheet
-- E4 Number translation: 6 sky numbers rewritten; ≤2 numbers per sentence, the second a home unit or a consequence
+- E3 Shorts loop (narrated Shorts; in a voiceless one the last caption runs into the first, references/shorts.md 1b): The last line + the first line read as one grammatical sentence; line 1 is ≤9 words and holds the claim; one 'but' falls between 12 and 18 s on the timing sheet
+- E4 Number translation: 6 sky numbers rewritten; ≤2 numbers per sentence, the second a home unit or a consequence (CORRECTED against the one-quantity rule at the top of this note: pass only when the second number restates the same quantity in a home unit; a consequence number gets its own sentence)

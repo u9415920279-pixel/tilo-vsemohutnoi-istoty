@@ -1,6 +1,13 @@
 # A star torn by a black hole: how it would look
 
-Studied 2026-12-09 (one study agent, then a sceptic checked every rule against primary sources: 6 of 20 confirmed as written, 13 corrected - the corrected wording is used here - 1 left marked unverifiable). "(to test)" = not yet tried in our own pipeline; rules that worked in our renders move to SKILL.md section 3d as TESTED.
+Read when: a star torn by a black hole seen from a planet (pass distance, two arms, clock, power, colour, what NOT to draw: no black disc, no ring, no jet); hot-source colours in Blender above 12,000 K.
+Studied 2026-12-09 (one study agent, then a sceptic checked every rule against primary sources: 6 of 20 confirmed as written, 13 corrected - the corrected wording is used here - 1 left marked unverifiable). "(to test)" = not yet tried in our own pipeline. When a rule here was later tested in our own work, its line carries a pointer to the topic file that holds the tested version; the tested version wins.
+Ids such as R8, T1 or "Recipe B" are ids of the original study note (a project file, not bundled). The checks that scripts/frame_critic.py really runs are listed in references/values-color.md, "Rule table".
+In this file such ids and names are "recipe C", "S2 Table 4", "S4" and "flare_state"; none of them is spelled out in this skill.
+
+TESTED in our own work (pointers only; the tested text lives in the case files):
+- A night lit by the flare (nearest-star black-hole Short, 2026-12-11): lookdev-night 3o - sky colour near the source, tinting the light by the source colour, night exposure for "night turns bright", the "full Moons" counter.
+- A black hole seen close up (a friend falling in: the direct image fades, a second image comes round the far side) is a different shot: camera-finish 3l (Schwarzschild ray tracer). This file is the tear seen from 1 AU, where no black disc and no lensing ring show (the rule below).
 
 STUDIED + checked against primary sources (2026-12-09):
 - Black hole (10 Msun) tearing the Sun: tidal radius r_T = R_sun x 10^(1/3) = 1.50 Gm (0.57 deg from the Sun's centre at 1 AU). A pass at r_T strips only 5-7%; a FULL tear needs r_p <= 0.25-0.3 r_T (0.37-0.45 Gm, through the Sun's body); at 0.5 r_T about half survives [Vynatheya+2024 Table 4; Kremer+2022 Table 2].
@@ -13,8 +20,8 @@ STUDIED + checked against primary sources (2026-12-09):
 - Visible share of blackbody power (400-700 nm): 37% at 5,772 K, 4.2% at 30 kK, 0.17% at 100 kK; model optical bands peak at ~1% of bolometric [Planck calc; Kremer+2023].
 - Rise: UV over ~1 to a few days, optical over a few to tens of days. No sub-second flash unless labelled "timelapse" [Kremer+2021, +2023].
 - The glow is extended (>= 0.5 deg at once; a 3,000 km/s wind front grows 4.1 deg/h in radius at 1 AU). Shadow penumbra = distance x source angle: 8.7 cm per m at 5 deg vs 0.93 cm for the Sun [geometry; Kiroglu+2026].
-- Colour: 30 kK = sRGB (162,187,255) high up; at 2 deg altitude the air turns it amber (255,141-176,0-38) and passes only 0.4-6% of the visible (aerosol tau 0.2-0.05) (to test) [Planck x Rayleigh+aerosol, Kasten-Young airmass].
-- A hot source makes a deeper blue sky; Blender sky textures assume the solar spectrum, so tint in the comp (to test) [single-scatter calc].
+- Colour: 30 kK = sRGB (162,187,255) high up; at 2 deg altitude the air turns it amber (255,141-176,0-38) and passes only 0.4-6% of the visible (aerosol tau 0.2-0.05) (to test) [Planck x Rayleigh+aerosol, Kasten-Young airmass]. Our comp of the night lit by the flare used ~25,000 K, not 30 kK (TDE_RGB 0.82/0.95/1.35, lookdev-night 3o); the amber at 2 deg is still untested.
+- A hot source makes a deeper blue sky; Blender sky textures assume the solar spectrum, so tint in the comp (TESTED, see lookdev-night 3o: tinting works, but only when the LIGHT is tinted - sky, sky-on-ground and direct light x TDE_RGB 0.82/0.95/1.35 for ~25,000 K turned the night blue; CORRECTED there: the sky is NOT a deeper blue near the source, single scattering gave B/R 1.1-1.35 within 45 deg of it and ~2.2 at 75-105 deg, a frame toward the source came out grey) [single-scatter calc].
 - No black disc and no lensing ring at 1 AU: shadow 0.21", lensed zone 1-3 px at 400 mm, and lensing keeps surface brightness [Einstein radius].
 - No jet beam: a jet needs >~ few x 1e47 erg/s and often fails; beam 0.7-1 deg widening to ~8-10 deg in a day -> 1e-4 to 1% chance it faces Earth [Kiroglu+2026].
 - Blender 5.3: the Blackbody node clamps at 12,000 K. For hotter sources put linear Rec.709 straight into Emission Color (luminance 1): 30 kK (0.719,0.985,1.981), 100 kK (0.681,0.978,2.160) (to test) [Cycles math_util.h].
@@ -28,7 +35,7 @@ STUDIED + checked against primary sources (2026-12-09):
 - The air absorbs all X-ray, EUV and UV-C, so a ground observer gets only the visible part times atmospheric transmission (0.4-6% at 2 deg altitude). The absorbed >99% heats and ionises the upper atmosphere (sky-wide glow, ozone loss), a visible effect the note never shows; the burn and boil numbers ignore it.
 - S4: optical g/r light peaks only a few to a few tens of days after disruption, at about 1% of bolometric. A 24-h timelapse shows only the rising, UV-dominated phase, so visible brightness in the first day is below its eventual peak.
 - S2 Table 4: for the real middle-aged Sun the surviving core can be thrown onto a hyperbolic (escaping) orbit at b=0.33 rather than captured, and at b=0.5 only 51% is stripped. The note's 'captured, back in 3.3 d' and '65% at 0.5 r_T' come from other models.
-- Pipeline: flare_state ramps visible brightness from 1x to 3e4x the Sun. 8-bit PNG frames cannot carry that range, so render EXR/16-bit or bake exposure per frame before the numpy finish. Material.use_nodes is deprecated in 5.x and should be dropped from recipe C.
+- Pipeline: flare_state ramps visible brightness from 1x to 3e4x the Sun. 8-bit PNG frames cannot carry that range, so render EXR/16-bit or bake exposure per frame before the numpy finish (stage: this is renders and plates going INTO the finish, as float - camera-finish 3d, where a 16-bit PNG opened with PIL came back as 8-bit; JPEG q97 is the later stage, finished comp frames on their way to the encoder, camera-finish 3l). Material.use_nodes is deprecated in 5.x and should be dropped from recipe C.
 
 ## Exercises (pass or fail from one picture)
 - E1 Two-arm tear at +0.7 h: Tip to tip 1.6 +- 0.2 deg (590 +- 75 px at 400 mm); arms as bright as the old disc; no black dot or ring

@@ -1,7 +1,16 @@
-# v3 silhouettes: a tiny 3D "mannequin" (skeleton + elliptical cross-sections, all in fractions of
-# stature S) projected orthographically and filled white on black. Same numbers can drive a Blender
-# skin/loft mesh later. Rules: learning/2026-12-09-agent-figure-drawing.md
-# Python + PIL only. Run from the learning/ folder.
+r"""figure2d.py - posed 2D mannequins for scale figures: a tiny 3D "mannequin" (skeleton + elliptical cross-sections,
+all in fractions of stature S) projected orthographically and filled white on black. The same numbers can drive a
+Blender skin/loft mesh later. Python + PIL only.
+
+usage: python -I figure2d.py [BACKGROUND.png]      (run it in the folder where the two sheets should be written)
+   or: import figure2d; img = figure2d.render(figure2d.back_lookup(), yaw)   -> an 'L' mask at S px per stature
+
+BACKGROUND.png = a 1080x1920 frame with the ground line near y = 1205 (default: background.png in the current
+folder). Writes figure_shapes.png (the pose sheet: back_lookup, back_lookup_f, contrapposto_34, walk_contact,
+astro_back, astro_side) and figure_closeup.png (figures set on the background with contact shadows).
+Rules and sizes: references/figures.md 2 (the study note learning/2026-12-09-agent-figure-drawing.md is a project
+file, not bundled).
+"""
 import math
 from PIL import Image, ImageDraw, ImageFilter
 

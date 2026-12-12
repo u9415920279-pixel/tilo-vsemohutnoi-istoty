@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: voiceless-short-plan
+expected_outcome: |
+  A concrete plan for a voiceless ground-view Short. Frame 0 is the payoff moment already moving, with the surprise as short text. The beats turn every 3-5 s and pay off at 75-90 % of the length. Block captions stay inside the reading-speed limit and away from the hits. The sound has 2-4 build, silence, hit cycles that a phone can play. Every check is named with its script and its number, the facts are computed before any picture, and the video is labelled as CGI.

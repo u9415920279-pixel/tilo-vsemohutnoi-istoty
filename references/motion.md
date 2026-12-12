@@ -1,13 +1,18 @@
 # Camera motion and shake
 
-Studied 2026-12-09 (one study agent, then a sceptic checked every rule against primary sources: 7 of 24 confirmed as written, 11 corrected - the corrected wording is used here - 6 left marked unverifiable). "(to test)" = not yet tried in our own pipeline; rules that worked in our renders move to SKILL.md section 3d as TESTED.
+Read when: anything moves: camera shake, pans and pushes, easing and keyframes in Blender, motion blur, 24 fps judder on phones (3u), time-lapse speed of clouds and plumes, flow maps (3v), a walking figure.
+Studied 2026-12-09 (one study agent, then a sceptic checked every rule against primary sources: 7 of 24 confirmed as written, 11 corrected - the corrected wording is used here - 6 left marked unverifiable). "(to test)" = not yet tried in our own pipeline. When a rule here was later tested in our own work, its line carries a pointer to the topic file that holds the tested version; the tested version wins.
+Ids such as R8, T1 or "Recipe B" are ids of the original study note (a project file, not bundled). The checks that scripts/frame_critic.py really runs are listed in references/values-color.md, "Rule table".
+Tested sections at the end of this file (ids kept from SKILL.md v0.30.0, so a bare "section 3u" anywhere in this skill means the section here):
+- 3u. 24 fps on phone screens: judder and safe motion speeds (study 10, 2026-12-12)
+- 3v. Making still volumes move honestly: the time-rate test, flow maps, cloud decks (study 11, 2026-12-12)
 
 STUDIED + checked against primary sources (2026-12-09):
 - Shake is a rotation: px per deg = f/36 x 1920 x pi/180 = 22.3 / 46.5 / 79 at 24/50/85 mm (x1.33 for 2560 wide); a 2 mm translation at 100 m = 0.03 px [own calc]
 - Shake profiles from real captures at 24 fps: tripod-like 0.05-0.10 deg rms; handheld still 0.13-0.35 deg rms, 0.2-0.4 deg/s, 74-100 % of power below 0.5 Hz; walk 0.3-0.8 deg rms with stride band 0.5-1.5 Hz; run 1.3-2.2 deg rms [Camera Shakify CC0 data]
 - Human handheld/walk keeps <=3 % of shake power above 3 Hz (run 2-7 %); sine-product shakes above 12 Hz alias at 24 fps into jitter. Use band-limited noise; impacts at 2-6 Hz [Shakify data, own calc]
-- Pan/tilt <= one image width per 7 s at 24 fps / 180 deg (rule of thumb, any lens): Short 154 px/s = 6.4 px/frame = 6.5 / 3.3 / 1.9 deg/s at 24/50/85 mm; long video 15 px/frame [RED red-101]
-- Phones refresh at 60 Hz (uneven 3:2 cadence for 24 fps): simulated 2026-12-12 (60 Hz: 1.2 v peak error, 21 % of it a 12 Hz stutter; 90 Hz: 13 %; 120 Hz: even) and 11 of our Shorts measured with scripts/motion_judder.py; rules in SKILL.md 3u. A real phone A/B is still to do
+- Pan/tilt <= one image width per 7 s at 24 fps / 180 deg (rule of thumb, any lens): Short 154 px/s = 6.4 px/frame = 6.5 / 3.3 / 1.9 deg/s at 24/50/85 mm; long video 15 px/frame [RED red-101] (15 fits a 2560-wide frame, our arithmetic: 2560 / 7 / 24 = 15.2; a 1920-wide frame gives 1920 / 7 / 24 = 11.4. TESTED limits SOFT and HARD and the script that measures them: 3u below, which also reasons that the limit holds for motion in any direction)
+- Phones refresh at 60 Hz (uneven 3:2 cadence for 24 fps): simulated 2026-12-12 (60 Hz: 1.2 v peak error, 21 % of it a 12 Hz stutter; 90 Hz: 13 %; 120 Hz: even) and 11 of our Shorts measured with scripts/motion_judder.py; rules in section 3u below (references/motion.md 3u). A real phone A/B is still to do
 - Dolly D toward a layer at d scales it by d/(d-D); frame-edge shift ~960 x D/d px, so layers nearer than ~960 x D need their own scale; beyond that a push is a zoom [own calc]
 - Blender AUTO_CLAMPED handles between holds = 0.390 of the interval (1/2.5614): peak speed 1.64x, 13.8 % done at 25 % time; fcurve.auto_smoothing='CONT_ACCEL' gives 1/3 = smoothstep (1.50x) [Blender 5.3 source curve.cc]
 - SINE/CUBIC/QUINT/EXPO keys default to easing 'AUTO' = ease-in only (end at full speed), BACK 'AUTO' = ease-out. Set 'EASE_IN_OUT' explicitly; in-out peaks are 1.57 / 3 / 5 / 6.9x, so cameras use BEZIER or SINE in-out only [Blender 5.3 source fcurve.cc]
@@ -24,13 +29,13 @@ STUDIED + checked against primary sources (2026-12-09):
 - Walk: ~118 steps/min at ~1.3 m/s = 12 frames/step at 24 fps, step ~0.38-0.41 h; keys contact 0, down 3, passing 6, up 9; shoulder swing ~20-40 deg total; a planted foot drifting >1 px reads as skating [gait literature, own calc]
 - Head-turn timing: 7 inbetweens between extremes = 'tries to get a better look', 6 = sees something inviting, 9 = appraising; on twos 7 inbetweens = 16 frames (0.67 s); use 0.7-1.2 s for awe [Lasseter 1987]
 - Anticipation: a fast action needs anticipation long enough to read; slow actions need little [Lasseter 1987]
-- Secondary motion: screen speed = f_px x v / d. Cumulus at 10 m/s, 3 km away = 4 px/s at 24 mm (static in real time); snow falls 0.5-1.5 m/s [own calc]
+- Secondary motion: screen speed = f_px x v / d. Cumulus at 10 m/s, 3 km away = 4 px/s at 24 mm (static in real time); snow falls 0.5-1.5 m/s [own calc] (4 px/s = 1280 x 10 / 3000 with f_px = 1280; in a time-lapse multiply by the rate: the time-rate test, TESTED in 3v below, where f_px is worked out)
 
 ## Also found by the sceptic (not in the first note)
 - delta_rotation_euler is applied in PARENT space (object.cc: mat = drot x rot): without a rig Empty plus a camera child at (90,0,0), the shake axes mix pitch and roll whenever the camera has yaw.
 - Noise F-modifier statistics depend on whether phase is an integer. The default 1.0 and the recipe's integer phases give rms 0.128 and a 50 % higher frequency than the note's calibration, and per-curve rms varies 0.13-0.19, so every curve must be measured with fc.evaluate and rescaled.
-- Sub-frame averaging (2.5D motion blur) and any blur or streak must be done in linear light. The pipeline reads 8-bit sRGB PNGs, and averaging display values dims highlights, star streaks and bloom sources. Use 16-bit or EXR, or decode to linear first.
-- Phones mostly refresh at 60 Hz, so 24 fps plays with an uneven 3:2 cadence (2-3-2-3 refreshes). Pans can judder below the RED 7-second limit, which assumes 24 Hz projection; test pan speeds on the phone.
+- Sub-frame averaging (2.5D motion blur) and any blur or streak must be done in linear light. The pipeline reads 8-bit sRGB PNGs, and averaging display values dims highlights, star streaks and bloom sources. Use 16-bit or EXR, or decode to linear first. (History: "the pipeline reads 8-bit sRGB PNGs" was the state on 2026-12-09; renders and plates now go into the finish as float, EXR / .npy or in memory, references/camera-finish.md 3d. "16-bit" must not mean a PNG opened by PIL: that comes back 8-bit, same section.)
+- Phones mostly refresh at 60 Hz, so 24 fps plays with an uneven 3:2 cadence (2-3-2-3 refreshes). Pans can judder below the RED 7-second limit, which assumes 24 Hz projection; test pan speeds on the phone. (TESTED by simulation and by measuring 11 Shorts, 2026-12-12: section 3u below; the real phone A/B is still to do.)
 - Easing 'AUTO' on SINE/CUBIC/QUINT/EXPO is ease-IN only (and BACK is ease-OUT): a one-sided curve that ends at full speed. Any non-BEZIER camera key needs easing='EASE_IN_OUT' set explicitly.
 
 ## Exercises (pass or fail from one picture)
@@ -69,20 +74,35 @@ TESTED (own simulation + measurement):
 - Refresh maths (eye tracking a pan of v px per frame): 48/120/144 Hz hold every frame evenly (error 1.0 v, 0 % below
   20 Hz); 60 Hz (3:2) 1.2 v with 21 % of the error power as a 12 Hz stutter; 90 Hz (4,4,4,3) 1.2 v, 13 % as a 6 Hz beat.
   30 fps divides 60, 90 and 120 Hz evenly; 24 fps divides only 48, 120 and 144.
-- pipeline/tools/motion_judder.py (copy: scripts/motion_judder.py; phase correlation, whole frame + 4x6 blocks, p90,
+- pipeline/tools/motion_judder.py (project file, not bundled) (copy: scripts/motion_judder.py; phase correlation, whole frame + 4x6 blocks, p90,
   stretches >= 0.5 s) read a synthetic 8 px/frame pan as 8.0. Limits in frame-width terms: SOFT = width/(7 x fps)
   (6.4 px/fr on a 1080-wide Short, 11.4 on 1920), HARD = 2.5 x SOFT (16 px/fr = 4.7 deg/s on a phone at 30 cm).
+  Any direction (our own reasoning from that angular definition, not a separate test; the docstring of
+  scripts/motion_judder.py says the same): HARD is an angular speed,
+  4.7 deg/s, written in pixels, so the same SOFT and HARD hold for motion in any direction. A vertical drift in a
+  9:16 frame is judged against the same 6.4 and 16 px/fr; the frame HEIGHT (1920) does not enter. The script takes
+  the length of the motion vector.
 - 11 of our Shorts: tripod timelapses (black hole near the Sun, Tanis) never pass HARD; the risky shots are a fast
   zoom into a star field (SN 1054: sharp stars jump 15-80 px/fr for 2.6 s), a star field turning ~16 px/fr (Pluto
   end) and old flights (dust devil 58-78 px/fr for 12 s, comet 20-49 px/fr).
 Rules:
 - Keep sustained motion (>= 0.5 s) under SOFT; flashes, cuts and whips do not count.
+  SOFT is the TARGET for sustained motion; HARD is where a fix is REQUIRED. Between them (WARN) look at the stretch
+  at phone size, and shorten or slow it if it is the subject.
 - Above HARD pick one: slow it / spread it over more time; draw point sources (stars) as streaks along the motion
   (blur = 0.5 x px/frame at 180 deg) so a still eye sees a line, not a stepping dot (our reasoning, to test on a
   phone); or make that Short at 30 fps (comp-only cost, our plates are stills).
+- What 30 fps buys (from the numbers above, not a new test): an even cadence on 60, 90 and 120 Hz screens, so the
+  12 Hz stutter (60 Hz) and the 6 Hz beat (90 Hz) go, and each step is 0.8x as long (24 / 30). The px-per-second
+  limit itself does not rise: SOFT = width / 7 px per second at any frame rate (1080 / 7 = 154 px/s = 6.4 px/fr at
+  24 fps = 5.1 px/fr at 30 fps). So 30 fps cures the cadence, not a move that is many times too fast: slow that one.
 - Do not relax the rule because the phone screen is small: phones are brighter than cinema.
-- Run motion_judder.py on every final next to the eyes check; CHECK = a HARD stretch exists, look at it.
-Notes: learning/2026-12-12-judder-24fps.md.
+- Run motion_judder.py on every final next to the eyes check; CHECK = a HARD stretch exists, fix it (earlier wording:
+  "look at it"). Verdicts of scripts/motion_judder.py: PASS = no stretch >= 0.5 s above SOFT, nothing to do; WARN = a
+  stretch above SOFT but under HARD (SOFT is the target for sustained motion; look at it at phone size); CHECK = a
+  stretch above HARD, must fix (slow it, streak point sources, or 30 fps).
+- Not in this skill yet: a procedure for the real phone A/B (see the STUDIED list above: "still to do").
+Notes: learning/2026-12-12-judder-24fps.md (project file, not bundled; the same holds for the learning/ note named in 3v).
 
 ## 3v. Making still volumes move honestly: the time-rate test, flow maps, cloud decks (study 11, 2026-12-12)
 STUDIED: flow maps (Vlachos, Portal 2, SIGGRAPH 2010, via Catlike Coding): slide a texture along a 2D flow field for
@@ -91,10 +111,23 @@ per-pixel phase offsets from low-frequency noise. Variance-preserving blend (Hei
 TESTED (scripts/flowmap.py, numpy; eyes + motion_judder on every probe):
 - Time-rate test first: apparent motion = v / d x rate / fps x f_px. < ~0.2 px/frame reads still; 0.2 .. SOFT
   (3u) = stream it; > ~25 px/frame = steady streaks in a long exposure (draw static) or boiling in a short one (avoid).
-  Enceladus grains (~100 m/s at ~600 m) are 9 px/frame even in real time and 400+ at our 46-670x: frozen plumes are
+  Enceladus grains (~100 m/s at ~600 m) [the ~100 m/s is the speed assumed in this example; references/volumes.md gives a mean of ~35 m/s and an escape speed of 235-239 m/s, so put in the speed of the grains you show: 35 m/s is 9 x 35 / 100 = 3.2 px/frame in real time] are 9 px/frame even in real time and 400+ at our 46-670x: frozen plumes are
   the honest picture; get the change from light, cuts, counters. Mars twilight clouds (65 km, 38 m/s) at 53x: 0.3
   px/frame measured on 1920 (eyes: no visible change in 3 s); at 170x (dusk compressed to 8 s): 0.9 px/frame, eyes:
   first change 0.75 s, never still > 2 s.
+  Where f_px comes from: f_px = lens / sensor width x the LONGER frame side in px (sensor 36 mm, sensor_fit AUTO;
+  rule in references/values-color.md). On a 1920-long frame (a 1080x1920 Short or a 1920x1080 long video):
+  24 mm -> 24 / 36 x 1920 = 1280; 35 mm -> 35 / 36 x 1920 = 1867; 50 mm -> 50 / 36 x 1920 = 2667;
+  85 mm -> 85 / 36 x 1920 = 4533. x 1.333 on a 2560-long frame (2560 / 1920). v in m/s, d in m, rate = the
+  time-lapse factor (1 in real time). Check with the Enceladus line above: 100 / 600 x 1 / 24 x 1280 = 8.9 px/frame.
+  Between SOFT and ~25 px/frame this test names no action of its own. The limits of 3u apply to it as to any
+  sustained motion (WARN above SOFT, fix above HARD), and the tested way to slow a texture is its own capped clock
+  (next paragraph). No probe of ours covers that band for a volume.
+  Fast time-lapse textures (a cloud deck at x20,000, tested at x30,000): a texture may move at most ~1/4 of its
+  feature size per frame; give the clouds their own clock capped at ~x500 and let the on-screen counter carry the
+  real rate. TESTED 12-11, the full record is in references/long-video.md 3r (CORRECTED block). The STUDIED advice
+  just above it there, a 180-deg shutter at x20,000, is superseded by that test: with the shutter the deck smeared
+  into an even haze, without it, it strobed.
 - Flow map pulse (2 s, uniform flow): plain Catlike blend swings contrast 29-37 % and motion 25-29 % (the texture
   goes soft twice a period everywhere at once); + variance-preserving blend 13-17 / 12-15 %; + uniformized noise
   phase offsets 10-12 / 6 %. Speed set 2.05 px/frame, measured 2.14. Use both fixes.

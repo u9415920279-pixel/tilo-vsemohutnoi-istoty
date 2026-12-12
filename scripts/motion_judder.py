@@ -1,5 +1,5 @@
-"""Judder check for 24 fps video: how fast does the picture move, and for how long? (study 10, 2026-12-12,
-learning/2026-12-12-judder-24fps.md)
+"""Judder check for 24 fps video: how fast does the picture move, and for how long? (study 10, 2026-12-12; the note
+learning/2026-12-12-judder-24fps.md is a project file, not bundled; rules: references/motion.md 3u)
 
   python -I motion_judder.py VIDEO [VIDEO ...] [--json OUT.json]
 
@@ -13,8 +13,24 @@ Limits (frame-width terms, so they work for 1080x1920 Shorts and 1920x1080 longs
          24 Hz judder in cinema): one frame width per 7 s = width / (7 * fps) px per frame (6.4 px on a 1080-wide Short)
   HARD = 2.5 x SOFT (16 px on a 1080-wide Short = 4.7 deg/s on a phone held at 30 cm, 1080 px ~ 13 deg)
 Phones are brighter than cinema (judder rises with luminance), and a 60 or 90 Hz screen shows 24 fps unevenly
-(3:2 cadence: a 12 Hz stutter on top). Above SOFT: slow the move, add motion blur to point sources, or make the
-Short at 30 fps (30 divides 60, 90 and 120 Hz evenly; 24 divides only 48, 120 and 144).
+(3:2 cadence: a 12 Hz stutter on top).
+The limits are angular speeds written in pixels, so they hold for motion in ANY direction (a vertical drift in a
+9:16 frame is measured against the same number; the script takes the length of the motion vector).
+
+What to do with the result (references/motion.md 3u):
+  PASS   no stretch >= 0.5 s above SOFT: nothing to do.
+  WARN   a stretch above SOFT but under HARD: SOFT is the target for sustained motion; shorten or slow the stretch
+         if it is the subject, and look at it at phone size.
+  CHECK  a stretch above HARD: fix it. Pick one: slow the move or spread it over more time; draw point sources as
+         streaks along the motion; or make that Short at 30 fps (30 divides 60, 90 and 120 Hz evenly, so the 3:2
+         stutter goes and each step is 0.8x as long; 24 divides only 48, 120 and 144).
+Flashes, cuts and whips shorter than 0.5 s do not count.
+
+Output: one line per video
+  VERDICT name: SECONDS s @ FPS fps, median motion X px/fr; > soft S: T s; > hard H: T s
+then up to 5 lines "hard A-B s (~N px/fr)" with the stretches to look at. --json writes, per video: size, fps,
+seconds, soft_px, hard_px, local_median, global_median, soft_runs and hard_runs as [start_s, end_s, median px/fr],
+soft_total, hard_total, verdict.
 """
 import json
 import subprocess

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: long-mix-narration
+expected_outcome: |
+  The mix plan gives the master loudness and how to reach it, re-measures the encoded file, sets the music under the voice with the ducking numbers, places silence before the biggest hits without cutting the voice, gives every named picture event its own sound on time and in the phone band, and checks the narration text and its intelligibility.

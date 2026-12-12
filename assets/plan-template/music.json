@@ -1,0 +1,11 @@
+{
+ "frame0": "stinger",
+ "mode": "dread",
+ "cycles": [
+  {"b0": 5.2, "sil": [9.2, 9.6], "hit": 9.6, "device": "heart", "big": false},
+  {"b0": 9.65, "sil": [13.7, 14.1], "hit": 14.1, "device": "shepard", "big": true},
+  {"b0": 15.0, "sil": [19.5, 20.0], "hit": 20.0, "device": "pulse", "big": false},
+  {"b0": 20.2, "sil": [24.85, 25.35], "hit": 25.35, "device": "cluster", "big": false}
+ ],
+ "end": {"t": 25.4, "kind": "reward", "major": true}
+}

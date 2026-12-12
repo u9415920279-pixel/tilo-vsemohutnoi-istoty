@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: judder-clouds
+expected_outcome: |
+  The answer gives the two speed limits with their formulas and numbers, says which motion they apply to, names the script that measures the finished video, runs the time-rate test first, and gives the honest picture for clouds far over the limit and for clouds that barely move.

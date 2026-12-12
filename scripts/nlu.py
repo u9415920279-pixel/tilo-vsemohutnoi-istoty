@@ -1,6 +1,6 @@
 r"""Philae's "voice": short non-linguistic utterances (NLUs) that carry a feeling, no words.
 
-Study 12-12 (learning/2026-12-12-machine-character.md):
+Study 12-12 (learning/2026-12-12-machine-character.md, a project file, not bundled; rules: references/shorts.md 1d):
 - Emotion cues are shared by speech and music (Juslin & Laukka 2003): joy = fast, high, wide range, bright, rising;
   sadness = slow, low, narrow, dull, falling, soft; fear = fast, high, irregular; a rising end = a question.
 - Robot NLUs are read through the situation they occur in, and an aligned picture amplifies them (Read & Belpaeme

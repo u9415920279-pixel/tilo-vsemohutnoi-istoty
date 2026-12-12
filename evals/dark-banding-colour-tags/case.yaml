@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: dark-banding-colour-tags
+expected_outcome: |
+  The banding is fixed with grain that holds still for about 12 frames plus dither, judged after a YouTube-like encode, and the grain travels with the picture during the push. The missing colour tags are fixed inside the filter chain or with a bitstream filter, the cause is named, ffprobe shows bt709 three times, and round trips keep their levels.
