@@ -71,3 +71,4 @@
 - 0.27.1 (2026-12-12): 5 end screen: last 20 s, 2 elements, a named next video only when it exists (elements are editable, words are not).
 - 0.28.0 (2026-12-12): 3t night skies that survive YouTube compression (CAMBI after a YouTube-like encode; grain held 12 frames beats per-frame grain; lift is a grade call checked by eye; prove test variants differ).
 - 0.29.0 (2026-12-12): 3u 24 fps on phone screens (judder study: Chapiro 2019 numbers, 3:2 and 90 Hz cadence simulated, 11 own Shorts measured; SOFT/HARD motion limits; scripts/motion_judder.py).
+- 0.30.0 (2026-12-12): 3v still volumes that move honestly (time-rate test: stream / still / streak; flow maps with variance-preserving blend + noise phase offsets, measured; cloud decks projected from the ground; Mars twilight clouds look-dev; scripts/flowmap.py).

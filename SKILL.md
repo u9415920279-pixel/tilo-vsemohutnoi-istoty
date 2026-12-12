@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.29.0, 2026-12-12)
+# Space CGI Artist (living skill, v0.30.0, 2026-12-12)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -808,6 +808,30 @@ Rules:
 - Do not relax the rule because the phone screen is small: phones are brighter than cinema.
 - Run motion_judder.py on every final next to the eyes check; CHECK = a HARD stretch exists, look at it.
 Notes: learning/2026-12-12-judder-24fps.md.
+
+## 3v. Making still volumes move honestly: the time-rate test, flow maps, cloud decks (study 11, 2026-12-12)
+STUDIED: flow maps (Vlachos, Portal 2, SIGGRAPH 2010, via Catlike Coding): slide a texture along a 2D flow field for
+one period, restart with a jump (<= 0.25) while its weight 1 - |1 - 2p| is 0, a second phase half a period later,
+per-pixel phase offsets from low-frequency noise. Variance-preserving blend (Heitz & Neyret 2018).
+TESTED (scripts/flowmap.py, numpy; eyes + motion_judder on every probe):
+- Time-rate test first: apparent motion = v / d x rate / fps x f_px. < ~0.2 px/frame reads still; 0.2 .. SOFT
+  (3u) = stream it; > ~25 px/frame = steady streaks in a long exposure (draw static) or boiling in a short one (avoid).
+  Enceladus grains (~100 m/s at ~600 m) are 9 px/frame even in real time and 400+ at our 46-670x: frozen plumes are
+  the honest picture; get the change from light, cuts, counters. Mars twilight clouds (65 km, 38 m/s) at 53x: 0.3
+  px/frame measured on 1920 (eyes: no visible change in 3 s); at 170x (dusk compressed to 8 s): 0.9 px/frame, eyes:
+  first change 0.75 s, never still > 2 s.
+- Flow map pulse (2 s, uniform flow): plain Catlike blend swings contrast 29-37 % and motion 25-29 % (the texture
+  goes soft twice a period everywhere at once); + variance-preserving blend 13-17 / 12-15 %; + uniformized noise
+  phase offsets 10-12 / 6 %. Speed set 2.05 px/frame, measured 2.14. Use both fixes.
+- Uniform wind: no flow map; slide the texture in the layer's own plane and project rays onto a spherical shell
+  (flowmap.deck_coords): clouds converge to the horizon by themselves. Keep a flow map for plumes, vortices, curtains.
+- Twilight clouds: shadow height R(1/cos d - 1) (Mars, Sun -4.5 deg: ~10 km), so 50-80 km clouds stay fully sunlit
+  through a whole dusk; their light grazes high (white), the path down to us crosses the dust (tau x airmass, blue
+  eaten most): low clouds dimmer and warmer. Look-dev 3 rounds: whole-sky iridescent fbm = oil slick; banded streets x
+  fine fbm = clouds in perspective but cotton edges; soft fbm (beta 3) with 1:6 fibres along the wind and pastel
+  colour only on thin edges within ~45 deg of the Sun = the side streaks match NASA's photos, central clumps still
+  read as cumulus. Keep a clear window around the story object (Earth as the evening star).
+Notes: learning/2026-12-12-flowmaps.md.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
