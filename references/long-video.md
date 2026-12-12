@@ -70,6 +70,16 @@ TESTED on Long #1 (learning/2026-12-12-say-see.md):
 - Re-check every shot reused by time (montage, thumbnails) after a time map changes.
 - Give each named event a small sound through the same time map (ping / glass fifth / swell peaking ON the event);
   under narration the ducking keeps them 14-15 dB below the mix (measured), inside the 12-16 dB rule.
+- TESTED 12-12: timing is not meaning. "Saturn slides in front of the Sun... and the spray lights up" was on time,
+  but the picture showed the jets going DARK (Enceladus in Saturn's shadow); what lit up was the E ring (made of that
+  spray) in forward scatter, and nothing told the viewer so. Check that the words describe what the eye sees at that
+  moment, not only that an event lands near its word. A small pointer tag on the word ("the spray / Saturn's E ring,
+  lit from behind") fixes it without re-voicing. Tags sit beside the sky object, never on it.
+- TESTED 12-12, fixes after the chapters are rendered (post_long.py): chapter lengths are fixed by the narration, so a
+  dead stretch under words cannot be shortened; fix the picture at the same frame count, redoing only the touched 5-s
+  chunks (decode/encode round trip measured PSNR Y 45.5 / UV 59.7 dB). A slow push (z 1.08-1.10, smoothstep) anchored
+  ON the burned-in CGI label keeps the label still (it only grows); add held grain BEFORE the push so it moves with
+  the picture; a pointer tag that tracks a moving point is drawn at 4x and reduced, so it slides smoothly.
 
 ## 5. Long video packaging (first long video of a Shorts channel)
 STUDIED (YouTube Help / Creator Insider / third-party data, 2025-2026):

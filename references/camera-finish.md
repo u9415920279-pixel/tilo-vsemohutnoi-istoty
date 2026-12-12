@@ -73,6 +73,12 @@ TESTED (measured on our renders and tools, not only read):
   Y/Cb/Cr 152/49/188 before, 149/55/184 after converting with dst_colorspace ITU709 and writing x264
   colorprim/transfer/colormatrix=bt709. Re-encoding an old master: scale=in_color_matrix=bt601:out_color_matrix=bt709
   plus the three -color tags. Check ffprobe shows bt709 three times.
+- TESTED 2026-12-12 (ffmpeg 9.1): after a -vf/-filter_complex chain, the CLI options -color_primaries/-color_trc are
+  overridden by the frames' own (unset) properties: every Long #1 chunk came out tv,bt709,unknown,unknown (only the
+  matrix tagged by scale=out_color_matrix). Fix inside the chain: `...,format=yuv420p,setparams=color_primaries=bt709:
+  color_trc=bt709:colorspace=bt709:range=tv`; on an existing file without re-encoding: `-c copy -bsf:v
+  h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1`. Never concat (stream copy)
+  chunks whose tags differ: the MP4 keeps one SPS. Decoding stays right meanwhile (matrix + range are what decode uses).
 - A climax glimpse at frame 0 measured with scripts/frame_critic.py and the separate `eyes` skill (phone view +
   attention model): old cut - value range 22 L*, the eye lands on the caption, first visible change 6.5 s; with the
   first second replaced by the climax (same caption, audio untouched) - range 42 L*, the eye lands on the subject,
