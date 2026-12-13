@@ -3,7 +3,7 @@ name: tilo-vsemohutnoi-istoty
 description: Тіло всемогутньої істоти (Body of an Almighty Being) - the whole body of a space-CGI video maker, with a brain (facts, story, plan), eyes (look-dev), hands (Blender renders, comps), skin (finish, BT.709 encode), a voice (sound, music, narration) and an immune system (check scripts, troubleshooting, tested commands). Tested craft rules for physically accurate space videos (YouTube Shorts 9:16 and narrated long videos) made with Blender 5.x from Python, numpy, ffmpeg and our own sound. Use it whenever you plan, script, look-dev, render, comp, finish, score, caption, check, fix or package a space-sky or "what you'd see there" video, even if the skill is not named (a giant planet over a landscape, an impact, a black hole, a night sky, a dusk on Mars), whenever such a video looks or sounds wrong (banding, judder, washed colours, late sound), and after every lesson or finished video to record what was learned. Також для запитів про космічне відео, шортс, рендер у Blender, звук, озвучку чи обкладинку.
 ---
 
-# Тіло всемогутньої істоти - Body of an Almighty Being (living skill, v2.0.2, 2026-12-13)
+# Тіло всемогутньої істоти - Body of an Almighty Being (living skill, v2.0.3, 2026-12-13)
 
 One body for the whole craft of space CGI videos. Every organ is a job, and each has its tested rules, its check
 scripts and the helper skills it calls. This file is the spine: the map of the body, the workflow, the rules that

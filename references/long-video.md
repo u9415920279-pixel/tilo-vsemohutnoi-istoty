@@ -99,6 +99,10 @@ TESTED on Long #1 (learning/2026-12-12-say-see.md (project file, not bundled)):
   spray) in forward scatter, and nothing told the viewer so. Check that the words describe what the eye sees at that
   moment, not only that an event lands near its word. A small pointer tag on the word ("the spray / Saturn's E ring,
   lit from behind") fixes it without re-voicing. Tags sit beside the sky object, never on it.
+  MEASURED 2026-12-13 (eyes saliency on Long #1 Betelgeuse stills): in a still 12-s setup under "Betelgeuse, the red
+  star in Orion's shoulder" the first look went to a rock spire in all three frames, never to the 2-px star; with a
+  30-px cream tag beside the star (leader line, in on the word, out before the next line) the first look went to
+  the tag. Time the word from the line's own pauses (its start in the timeline + the pause before the name).
 - TESTED 12-12, fixes after the chapters are rendered (post_long.py (project file, not bundled)): chapter lengths
   are fixed by the narration, so a dead stretch under words cannot be shortened; fix the picture at the same frame
   count, redoing only the touched 5-s chunks.
