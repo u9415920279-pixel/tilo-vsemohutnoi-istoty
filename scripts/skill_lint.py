@@ -144,6 +144,12 @@ def lint(root):
         bad.append("%d chars (max 1024): the skill will not load" % len(desc))
     if "<" in desc or ">" in desc:
         bad.append("angle brackets are not allowed")
+    m_raw = re.search(r"^description:[ \t]*(.*)$", core, re.M)
+    v_raw = m_raw.group(1) if m_raw else ""
+    if v_raw and v_raw[0] not in "'\"|>" and (": " in v_raw or " #" in v_raw):
+        # 13-12: a plain YAML value with ': ' reads as a new key; the official validator refused the skill
+        bad.append("plain YAML value contains '%s': the frontmatter does not parse and the skill will not load "
+                   "(reword or quote it)" % (": " if ": " in v_raw else " #"))
     add("FAIL" if bad else "PASS", "description", "; ".join(bad) if bad else "%d of 1024 chars" % len(desc))
     if desc and not re.search(r"(?i)\buse (it|this|when)|whenever|use for\b", desc):
         add("WARN", "description says when", "no 'use it when / whenever' phrase: the description is the trigger")

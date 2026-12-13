@@ -232,6 +232,34 @@ def main():
         m = [l_ for l_ in out.splitlines() if l_.startswith("OUT")]
         check("loudnorm reaches -14 LUFS", code == 0 and os.path.exists(ln) and bool(m), m[-1][:100] if m else out[-160:])
 
+        # 14b. quiet: 400 lines in, every verdict line and the exit code out, the whole output in the log
+        qlog = os.path.join(tmp, "quiet.log")
+        noisy = ("import sys\nfor i in range(400):\n    print('line', i)\n    if i == 100: print('FAIL in the middle')\n"
+                 "    if i == 300: print('WARN later')\nsys.exit(3)")
+        code, out = run("quiet.py", "--log", qlog, "--", sys.executable, "-c", noisy)
+        nlog = sum(1 for _ in open(qlog, encoding="utf-8")) if os.path.exists(qlog) else 0
+        check("quiet keeps every verdict line", code == 3 and "FAIL in the middle" in out and "WARN later" in out
+              and len(out.strip().splitlines()) <= 12 and nlog == 402,
+              f"exit {code} (want 3), {len(out.strip().splitlines())} lines printed, log {nlog} lines (want 402)")
+
+        # 14c. agent_cost: a made-up transcript of 2 turns and 1 tool call
+        adir = os.path.join(tmp, "agents")
+        os.makedirs(adir)
+        rows = [{"type": "assistant", "timestamp": "2026-12-13T06:00:00Z", "message": {"id": "m1", "usage": {
+                    "input_tokens": 1000, "cache_creation_input_tokens": 50000, "cache_read_input_tokens": 0,
+                    "output_tokens": 300}, "content": [{"type": "tool_use", "id": "t1", "name": "Read"}]}},
+                {"type": "assistant", "timestamp": "2026-12-13T06:00:30Z", "message": {"id": "m2", "usage": {
+                    "input_tokens": 200, "cache_creation_input_tokens": 4000, "cache_read_input_tokens": 51000,
+                    "output_tokens": 700}, "content": [{"type": "text", "text": "done"}]}}]
+        with open(os.path.join(adir, "agent-x1.jsonl"), "w", encoding="utf-8") as f:
+            f.write("\n".join(json.dumps(r_) for r_ in rows) + "\n")
+        json.dump({"description": "made-up helper"}, open(os.path.join(adir, "agent-x1.meta.json"), "w"))
+        code, out = run("agent_cost.py", adir)
+        line = [l_ for l_ in out.splitlines() if l_.startswith("made-up helper")]
+        want = ["2", "1", "51000", "55200", "106200", "1000", "30"]
+        check("agent_cost reads a transcript", code == 0 and bool(line) and line[0].split()[2:] == want,
+              line[0] if line else out[-160:])
+
         # 15a. every script prints its manual on --help and exits 0
         bad = []
         for s_ in sorted(f for f in os.listdir(HERE) if f.endswith(".py") and f != "selftest.py"):
@@ -239,6 +267,15 @@ def main():
             if c_ != 0 or len(o_.strip().splitlines()) < 3:
                 bad.append(f"{s_} exit {c_}")
         check("--help prints the manual", not bad, ", ".join(bad) or "every script")
+
+        # 15b. skill_lint catches a description that breaks YAML (': ' in a plain value)
+        ydir = os.path.join(tmp, "yamlskill")
+        os.makedirs(ydir)
+        with open(os.path.join(ydir, "SKILL.md"), "w", encoding="utf-8") as f:
+            f.write("---\nname: yamlskill\ndescription: Use it whenever x happens: then y.\n---\n\n# t\n")
+        code, out = run("skill_lint.py", ydir)
+        check("skill_lint catches a YAML colon", code == 1 and "plain YAML value" in out,
+              [l_ for l_ in out.splitlines() if "description" in l_][:1] or out[-120:])
 
         # 15. skill_lint: the skill itself has no FAIL
         code, out = run("skill_lint.py")

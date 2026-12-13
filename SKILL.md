@@ -1,9 +1,9 @@
 ---
 name: tilo-vsemohutnoi-istoty
-description: Тіло всемогутньої істоти (Body of an Almighty Being) - the whole body of a space-CGI video maker, with a brain (facts, story, plan), eyes (look-dev), hands (Blender renders, comps), skin (finish, BT.709 encode), a voice (sound, music, narration) and an immune system (check scripts, troubleshooting, tested commands). Tested craft rules for physically accurate space videos (YouTube Shorts 9:16 and narrated long videos) made with Blender 5.x from Python, numpy, ffmpeg and our own sound. Use it whenever you plan, script, look-dev, render, comp, finish, score, caption, check, fix or package a space-sky or "what you'd see there" video, even if the skill is not named (a giant planet over a landscape, an impact, a black hole, a night sky, a dusk on Mars), whenever such a video looks or sounds wrong (banding, judder, washed colours, late sound), and after every lesson or finished video to record what was learned. Також для запитів про космічне відео, шортс, рендер у Blender, звук, озвучку чи обкладинку.
+description: Тіло всемогутньої істоти (Body of an Almighty Being) - the whole body of a space-CGI video maker, with a brain (facts, story, plan), eyes (look-dev), hands (Blender renders, comps), skin (finish, BT.709 encode), a voice (sound, music, narration), an immune system (check scripts, troubleshooting, tested commands) and a metabolism (saving the usage limit without losing quality). Tested rules for physically accurate space videos (Shorts 9:16 and narrated long videos) made with Blender 5.x from Python, numpy, ffmpeg and our own sound. Use it whenever you plan, script, look-dev, render, comp, finish, score, caption, check, fix or package a space-sky or "what you'd see there" video, even if the skill is not named (a giant planet over a landscape, a black hole, a dusk on Mars), whenever such a video looks or sounds wrong (banding, judder, washed colours, late sound), and after every lesson to record it. Також для запитів про космічне відео, шортс, рендер у Blender, звук, озвучку чи обкладинку.
 ---
 
-# Тіло всемогутньої істоти - Body of an Almighty Being (living skill, v2.0.3, 2026-12-13)
+# Тіло всемогутньої істоти - Body of an Almighty Being (living skill, v2.1.0, 2026-12-13)
 
 One body for the whole craft of space CGI videos. Every organ is a job, and each has its tested rules, its check
 scripts and the helper skills it calls. This file is the spine: the map of the body, the workflow, the rules that
@@ -40,6 +40,7 @@ STUDIED when they disagree.
 | Face | titles, thumbnails, chapters, publishing | long-video 5, thumb, algo | - | skills yt-package, yt-seo, yt-chapters, short-video-distribution; agents packager, test-audience |
 | Immune system | checks, troubleshooting | troubleshoot, commands | av_check, selftest, skill_lint | skill harness-engineering; agent qa-reviewer |
 | Memory | recording lessons | the last section of this file, CHANGELOG.md | skill_lint --against | skill skill-creator |
+| Metabolism | spending the usage limit without losing quality | economy | quiet, agent_cost | skill explain-usage |
 
 Companions are optional. The rules here carry the job alone, so never stop because a companion is missing. When one
 is installed, load it for its craft and keep this skill's numbers as the brief: where a companion's general advice
@@ -150,6 +151,11 @@ Pipeline (8 GB laptop)
   each, and none since it runs with every job (`scripts/hold_awake.ps1`). [camera-finish 3l]
 - TESTED: frame metrics (first change, still stretches, the values critic) did NOT predict stay across 28 Shorts;
   topic and promise did. Use them to catch defects, not to forecast. [camera-finish 3d]
+Limit (the metabolism)
+- MEASURED: every turn re-sends the whole context (274 k tokens a turn on average in a 434-turn session) and a
+  helper agent starts at 76-110 k before it reads anything. So batch independent calls in one turn, print only
+  verdict lines (`scripts/quiet.py`), and use agents only for blind or truly parallel work, each with one filtered
+  17-40 KB input. Never save on facts, eyes or checks of the encoded file. [economy E1-E3, E8]
 
 ## Index
 The files from grade.md down to algo.md, and motion.md, are the deep notes of 2026-12-09: every rule checked by a
@@ -159,6 +165,7 @@ says so.
 
 | File | Inside | Read when |
 |---|---|---|
+| references/economy.md | E1 measured costs of turns, agents, output and images; E2 when helpers pay; E3 quiet output; E4 reading by section; E5 pictures; E6 edits; E7 turns, sessions, handoffs; E8 what never to cut; E9 tools tried | before agents or a long session; when the limit is low |
 | references/troubleshoot.md | 58 symptoms in 7 groups, each with cause, fix and where the rule lives | something looks, moves or sounds wrong |
 | references/commands.md | tested ffmpeg, ffprobe, Blender, loudness and check commands; the order of steps of a Short and of a long video; project tools that are not bundled | before typing a command |
 | references/shorts.md | 1 frame 0, first 3 s, stay-rate data, worst formats; 1b viewer trap (gate, promise, pace, loop); 1c voiceless captions, reading speed, hit window, caption and clock layout; 1d a machine as a character | any Short: hook, captions, layout, pacing, loop |
@@ -203,6 +210,8 @@ says so.
 | scripts/nlu.py demo OUT.wav | non-linguistic machine utterances, measured against their intended feeling |
 | scripts/hold_awake.ps1 -WaitPid PID | keeps a laptop out of standby until a long job ends (PowerShell) |
 | scripts/skill_lint.py [SKILL_DIR] [--against OLD_DIR] | health of this skill: frontmatter, index, pointers, scripts, version; with --against, proof that no file, number or label was lost |
+| scripts/quiet.py [--log FILE] -- CMD ... | runs a command, prints only its verdict lines, the tail and the exit code; the whole output in a log |
+| scripts/agent_cost.py DIR [OUT.json] | what each helper agent cost: turns, tool calls, fixed start, peak context, input over all turns, output |
 | scripts/selftest.py | runs every script on synthetic data, then the lint: do it after changing any script |
 
 Plan files: `assets/plan-template/` holds a working beats.json, caps.json and music.json of a voiceless Short and a
@@ -214,6 +223,7 @@ README with every key and which script reads it. Copy the folder, change the num
 - One owner per file: two writers never share a file. Freeze a copy of any check script the helpers run.
 - A helper's report is a claim. Check it against the files (`scripts/skill_lint.py --against OLD_DIR`, a diff)
   before you build on it.
+- Whether a helper pays for itself at all, and what it costs: `references/economy.md` E1-E2.
 
 ## Recording a lesson (keep the body alive and lean)
 - The law: nothing learned may be lost. Put the new rule in the topic file it belongs to: extend a section or add

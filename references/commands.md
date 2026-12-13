@@ -14,6 +14,7 @@ Sections:
 - Keep the laptop awake
 - Order of steps: a Short
 - Order of steps: a long video
+- Quiet output and agent costs
 - Health of this skill
 - Project tools that are not bundled
 
@@ -149,6 +150,18 @@ The real order of a hybrid Short (Blender plates, numpy comp), as its final scri
 5. Sound: beds per chapter, event sounds on the anchored timeline, the score ducked under the voice, one mix; `scripts/loudnorm.py MIX.wav MIX_14.wav` on the mix, then the mux command above; a speech recogniser on the final narration.
 6. Assemble, then `scripts/av_check.py FINAL.mp4 --long` and the say-see check again on the final.
 7. Package: chapters (STUDIED: first at 0:00, at least 3, each at least 10 s), end screen, thumbnails from a clean comp still, description (references/long-video.md 5, references/thumb.md).
+
+## Quiet output and agent costs
+TESTED 2026-12-13 (references/economy.md E1, E3):
+```
+python -I scripts/quiet.py -- python -I scripts/selftest.py         # 37 lines -> 9: verdict lines, tail, exit code
+python -I scripts/quiet.py --log render.log -- bash run.sh          # whole output in render.log
+python -I scripts/quiet.py --keep "CHAPTER_DONE" -- bash run_long.sh # also keep your own marker lines
+python -I scripts/agent_cost.py ~/.claude/projects/PROJECT/SESSION/subagents            # Agent-tool helpers
+python -I scripts/agent_cost.py ~/.claude/projects/PROJECT/SESSION/subagents/workflows/wf_ID   # a workflow run
+```
+- quiet.py exits with the command's own exit code, so `&&` chains still stop on a failure.
+- Without quiet.py: `| tail -3` when the verdict is the last line, `| grep -E "FAIL|WARN|Error"`, ffmpeg `-v error`.
 
 ## Health of this skill
 TESTED 2026-12-12.
