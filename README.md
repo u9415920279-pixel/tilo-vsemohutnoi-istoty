@@ -6,8 +6,9 @@ organ is a job: brain (facts, story), eyes (look-dev), hands (renders), skin (fi
 immune system (checks, troubleshooting). Every rule says how it was learned and whether it has been tested in a
 real render, mix or video. It is updated after every lesson, and nothing learned is ever deleted.
 
-Install: copy this folder to `~/.claude/skills/tilo-vsemohutnoi-istoty/` (the folder name must equal the skill's
-`name`). The skill was called `space-cgi-artist` up to version 1.2.1.
+Install: `git clone https://github.com/u9415920279-pixel/tilo-vsemohutnoi-istoty ~/.claude/skills/tilo-vsemohutnoi-istoty`
+(the folder name must equal the skill's `name`). The skill and this repository were called `space-cgi-artist` up to
+version 1.2.1; the old address redirects here.
 
 Layout:
 - `SKILL.md` - the core that loads every time: the body map, the workflow, the top tested rules, an index.
