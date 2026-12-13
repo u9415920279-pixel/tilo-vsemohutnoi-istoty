@@ -8,6 +8,12 @@ and the Cox-Munk prediction FWHM = 270 deg * sigma * sin(h), sigma = per-axis rm
 ids of the original study note, which is not bundled; the tested rule is references/camera-finish.md 3d and the
 block "TESTED in our renders" of references/water-ice.md).
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import json
 import math
 import sys

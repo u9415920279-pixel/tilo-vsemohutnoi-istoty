@@ -50,9 +50,13 @@ the order as a whole is TO TEST; the numbers of each step are the ones in this s
 2. Beds per chapter (air, wind, the room of the place). No air, no bed: there the score carries the scene.
 3. Event sounds at the picture events, on the same ANCHORED timeline as the picture. TO TEST (patched 2026-12-12,
    the mix not re-run yet): a ping left on the chapter's own clock sat at 29.5 s while its word and picture had
-   moved to 35.2 s. Each event sound needs energy in the phone band (3c+).
+   moved to 35.2 s. Each event sound needs energy in the phone band (3c+). Level: under
+   narration they sit 14-15 dB below the mix (MEASURED in our build, inside the 12-16 dB rule; references/long-video.md 3r++).
 4. Music 12-16 dB under the voice, ducked 8-12 dB by the narration envelope; then the silence devices (a)-(c).
-5. One mix; `scripts/loudnorm.py MIX.wav MIX_14.wav`; mux with the picture; `scripts/av_check.py FINAL.mp4 --long`
+   As built in our first long video (12-12; TO TEST on a phone): the score sits 11 dB under the voice, not 14,
+   because 14 dB under was judged inaudible on a phone speaker (the phone lesson in 3c+); ducking 10 dB.
+5. One mix; `scripts/loudnorm.py MIX.wav MIX_14.wav`; mux with the picture (the tested command is in references/commands.md,
+   'Mux a long video'); `scripts/av_check.py FINAL.mp4 --long`
    re-measures the encoded file.
 6. The speech recogniser on the final narration, and `scripts/saysee.py` for the say-see window.
 
@@ -97,6 +101,13 @@ its numbers stay as measured and are marked there.
   crosses a word before rendering. This retrofits every Short without rewriting its sound script.
   (Scope: Shorts with a voice track, music added on top of a finished mix: duck 7 dB, music 8-9 dB under the voice
   in the gaps. A narrated long video uses the 3c numbers: music 12-16 dB under the voice, ducking 8-12 dB.)
+- TESTED (12-11, a scheduled Short re-measured): a score that lives in the bass is no music on a phone. The drone,
+  infra, braam and shepard score had ~82 % of its energy below 300 Hz and sat 8-12 dB under the sound in the phone
+  band between the hits: on a phone speaker only the hits were left. Fix: a phone layer - a dark music-box ostinato
+  (i-VI-iv-V at 4x the root, ~290-700 Hz) plus a pad, faster through each build, cut in the silences, a high bell
+  chord on each hit; music vs sound in 300-4000 Hz went from -8..-12 dB to about -1..+3 dB. Rule: between the hits
+  keep the music within about -3..+3 dB of the sound in the phone band, and listen to a small copy on a phone
+  before re-uploading many videos.
 - STUDIED (Ben Burtt, WALL-E): put a sound with everything that moves; build sound and picture together; let a sound
   change with the state of what makes it; the best sound is the one nobody notices was designed.
 - TESTED (voiceless Tanis + DART, `scripts/sound_sync.py SOUND.wav beats.json`, phone band 300-4000 Hz):

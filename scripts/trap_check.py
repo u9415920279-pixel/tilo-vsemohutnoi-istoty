@@ -26,6 +26,12 @@ first word <= 0.5 s (fail > 1.5), voice gap <= 0.8 s (fail > 1.5 unless a delibe
 first sound event <= 0.3 s, a picture event every <= 5 s (fail > 8), tail <= 1.5 s (fail > 2.5), frame-0 text
 3-10 words. LOOK lines are for your eyes. Prints "TRAP PASS|WARN|FAIL"; exit 1 on FAIL.
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import json
 import os
 import sys

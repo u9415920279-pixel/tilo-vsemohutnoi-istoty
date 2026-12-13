@@ -3,7 +3,7 @@ name: tilo-vsemohutnoi-istoty
 description: Тіло всемогутньої істоти (Body of an Almighty Being) - the whole body of a space-CGI video maker, with a brain (facts, story, plan), eyes (look-dev), hands (Blender renders, comps), skin (finish, BT.709 encode), a voice (sound, music, narration) and an immune system (check scripts, troubleshooting, tested commands). Tested craft rules for physically accurate space videos (YouTube Shorts 9:16 and narrated long videos) made with Blender 5.x from Python, numpy, ffmpeg and our own sound. Use it whenever you plan, script, look-dev, render, comp, finish, score, caption, check, fix or package a space-sky or "what you'd see there" video, even if the skill is not named (a giant planet over a landscape, an impact, a black hole, a night sky, a dusk on Mars), whenever such a video looks or sounds wrong (banding, judder, washed colours, late sound), and after every lesson or finished video to record what was learned. Також для запитів про космічне відео, шортс, рендер у Blender, звук, озвучку чи обкладинку.
 ---
 
-# Тіло всемогутньої істоти - Body of an Almighty Being (living skill, v2.0.0, 2026-12-12)
+# Тіло всемогутньої істоти - Body of an Almighty Being (living skill, v2.0.1, 2026-12-13)
 
 One body for the whole craft of space CGI videos. Every organ is a job, and each has its tested rules, its check
 scripts and the helper skills it calls. This file is the spine: the map of the body, the workflow, the rules that
@@ -11,11 +11,13 @@ decided our videos most often, and an index. The detail lives in `references/` a
 hand, so the skill stays cheap to load while nothing learned is lost.
 
 ## How to use it
-1. Find your job in the body map or the workflow below and do its checks in order.
+1. Find your job in the body map or the workflow below and do its checks in order. Name in your plan the
+   companion skills and agents of that organ you will load, and the step each one serves.
 2. Open only the reference files that step names. Each starts with "Read when:" and a list of its sections. Section
    numbers are stable, so an old pointer such as "3d" still resolves (see the index).
 3. Run the bundled scripts instead of rewriting them, and copy commands from `references/commands.md` instead of
-   composing them from memory: every block there says where and when it ran.
+   composing them from memory: every block there says where and when it ran. A script's docstring is its manual
+   (input format, flags, pass and fail limits): `python -I scripts/<name>.py --help` prints it.
 4. Something looks, moves or sounds wrong? Start in `references/troubleshoot.md`: symptom, cause, fix, and where the
    rule lives.
 5. When the job is done, record what you learned (last section). That is what makes this body stronger each time.
@@ -116,11 +118,12 @@ Look
 Motion
 - TESTED: camera shake is a rotation below 3 Hz from measured gyro profiles; fast sines alias into jitter at 24 fps.
   [camera-finish 3d, motion]
-- MEASURED: 24 fps on phones - keep sustained motion, in any direction, under SOFT = width / (7 x fps) px per frame
+- MEASURED: 24 fps on phones - keep sustained motion (0.5 s or more, any direction; flashes, cuts and
+  whips do not count) under SOFT = width / (7 x fps) px per frame
   (6.4 on a 1080-wide Short); above HARD = 2.5 x SOFT slow it down, streak point sources along the motion (to test
   on a phone), or make that Short at 30 fps (an even cadence; the px-per-second limit does not rise). [motion 3u]
 - TESTED: time-rate test before animating a volume: px/frame = v / d x rate / fps x f_px. Under ~0.2 it reads as
-  still; up to SOFT stream it with a variance-preserving flow map; over ~25 a long exposure shows steady streaks
+  still (soft clouds, measured: still at 0.3, moving at 0.9); up to SOFT stream it with a variance-preserving flow map; over ~25 a long exposure shows steady streaks
   (draw it static - that is the honest picture). [motion 3v]
 Sound
 - TESTED: master -14 LUFS; ask loudnorm for TP -1.5 to land under -1 after AAC; re-measure the encoded file.
@@ -156,7 +159,7 @@ says so.
 
 | File | Inside | Read when |
 |---|---|---|
-| references/troubleshoot.md | 57 symptoms in 7 groups, each with cause, fix and where the rule lives | something looks, moves or sounds wrong |
+| references/troubleshoot.md | 58 symptoms in 7 groups, each with cause, fix and where the rule lives | something looks, moves or sounds wrong |
 | references/commands.md | tested ffmpeg, ffprobe, Blender, loudness and check commands; the order of steps of a Short and of a long video; project tools that are not bundled | before typing a command |
 | references/shorts.md | 1 frame 0, first 3 s, stay-rate data, worst formats; 1b viewer trap (gate, promise, pace, loop); 1c voiceless captions, reading speed, hit window, caption and clock layout; 1d a machine as a character | any Short: hook, captions, layout, pacing, loop |
 | references/facts.md | 6 computed or cited numbers, superlatives vs the recent past, ancient skies (JPL Horizons), paraphrased quotes, variety and franchise-word check, the ending and the clock as claims | any number, superlative, quote, title word or ending |
@@ -185,13 +188,13 @@ says so.
 ## Scripts (run with `python -I`)
 | Script | Does |
 |---|---|
-| scripts/trap_check.py PLAN_DIR [--voiceless] | viewer-trap check of a Short's plan before the long render: frame-0 sound and text, pace, payoff, loop (voiceless or narrated) |
+| scripts/trap_check.py PLAN_DIR [--voiceless] | viewer-trap check of a Short's plan before the long render: frame-0 sound and text, pace, payoff, loop (voiceless when beats.json has `"voice": []`) |
 | scripts/caption_lint.py CAPS.json [--beats beats.json] | reading speed, line breaks, captions on hits; exit 1 on FAIL |
 | scripts/sound_sync.py SOUND.wav BEATS.json | does every visible event have its own sound in the phone band |
 | scripts/saysee.py PLAN.json | LONG: is each picture event inside the say-see window of the word that names it |
-| scripts/av_check.py VIDEO [--short or --long] [--cambi] | the encoded file: colour tags, size, fps, audio, loudness, true peak, black edges, banding after a YouTube-like encode |
+| scripts/av_check.py VIDEO [--short or --long] [--cambi [--vp9] [--at S] [--len S]] | the encoded file: colour tags, size, fps, audio, loudness, true peak, black edges, banding after a YouTube-like encode |
 | scripts/loudnorm.py IN OUT | two-pass loudness to -14 LUFS with TP -1.5, then re-measures the result |
-| scripts/held_grain.py IN.mp4 OUT.mp4 [--from S] | grain held for 12 frames plus dither against banding in dark scenes (locked camera) |
+| scripts/held_grain.py IN.mp4 OUT.mp4 [--from S] [--to S] | grain held for 12 frames plus dither against banding in dark scenes (locked camera) |
 | scripts/motion_judder.py VIDEO... [--json OUT.json] | motion speed per stretch vs the SOFT and HARD judder limits |
 | scripts/frame_critic.py FRAME.png [--subject x0,y0,x1,y1] | value and colour rules as PASS/WARN/FAIL with a 3-panel sheet |
 | scripts/flowmap.py | tileable noise, two-phase flow maps, sky-to-cloud-deck projection (import it; running it does a self-test) |

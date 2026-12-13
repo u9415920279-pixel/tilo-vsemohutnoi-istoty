@@ -195,6 +195,21 @@ def main():
         check("held_grain file keeps tags and sound", code == 0 and "PASS  colour tags" in out2 and "aac" in out2,
               out.strip().splitlines()[-1][:110] if out.strip() else f"exit {code}")
 
+        # 12b. held_grain --to: on a flat dark clip (grain clearly above codec noise) grain before 0.5 s, none after
+        flatv, gto = os.path.join(tmp, "flat.mp4"), os.path.join(tmp, "grain_to.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x282828:s=320x240:r=24:d=1",
+                        "-vf", chain + ",setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv",
+                        "-c:v", "libx264", "-crf", "15", flatv])
+        code, out = run("held_grain.py", flatv, gto, "--to", 0.5)
+
+        def gray(p, n):
+            r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf", "select=eq(n\\,%d)" % n, "-frames:v", "1",
+                                "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
+            return np.frombuffer(r, np.uint8).astype(np.float32)
+        dd = [float(np.abs(gray(gto, n) - gray(flatv, n)).mean()) if os.path.exists(gto) else 0.0 for n in (5, 20)]
+        check("held_grain --to stops the grain", code == 0 and dd[0] > 0.5 and dd[1] < 0.25 * dd[0],
+              f"|out - in| {dd[0]:.2f} levels before 0.5 s, {dd[1]:.2f} after")
+
         # 13. saysee: a word after a 1-s pause is placed after the pause; an event 2.5 s late fails
         tone = 0.3 * np.sin(2 * math.pi * 180 * np.arange(sr) / sr)
         write_wav(os.path.join(tmp, "line.wav"), np.concatenate([tone, np.zeros(sr), tone]), sr)
@@ -212,6 +227,14 @@ def main():
         code, out = run("loudnorm.py", qn, ln)
         m = [l_ for l_ in out.splitlines() if l_.startswith("OUT")]
         check("loudnorm reaches -14 LUFS", code == 0 and os.path.exists(ln) and bool(m), m[-1][:100] if m else out[-160:])
+
+        # 15a. every script prints its manual on --help and exits 0
+        bad = []
+        for s_ in sorted(f for f in os.listdir(HERE) if f.endswith(".py") and f != "selftest.py"):
+            c_, o_ = run(s_, "--help", cwd=tmp)
+            if c_ != 0 or len(o_.strip().splitlines()) < 3:
+                bad.append(f"{s_} exit {c_}")
+        check("--help prints the manual", not bad, ", ".join(bad) or "every script")
 
         # 15. skill_lint: the skill itself has no FAIL
         code, out = run("skill_lint.py")

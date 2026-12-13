@@ -16,6 +16,12 @@ Word onsets are estimated, not recognised: the syllables of the line are spread 
 enough for a +-1 s rule; check a borderline case by ear. Markup like [word](phonemes) and | pauses is stripped.
 Prints a table of offsets (picture - word, + = picture late); exit 1 if any event is outside the window.
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import json
 import os
 import re

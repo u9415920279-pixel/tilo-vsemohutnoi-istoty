@@ -85,6 +85,12 @@ rules are in references/camera-finish.md 3d.
   (3l) and >= 210 px under a two-line block (3d). Keep the value
   in the caption list ("top" of each caption), not in a hand edit: regenerated cards dropped a hand-set top once
   (camera-finish 3d). Fill ~230, not 255 (section 1).
+- MEASURED (the project's finisher, read 2026-12-13): captions in Segoe UI Semibold 56 px at 1080 wide, centred,
+  line spacing 0.22 x size. Ink height: one line 56 px (cap height 39 px), two lines 129 px, three 202 px; with
+  top 210 px two lines occupy y 229-358. A line wider than 1000 px (about 36 characters) is shrunk until it
+  fits, down to 30 px. The CGI label of a voiceless Short (DART): 'CGI · reconstruction' in light grey with a
+  soft shadow, ink 19 px tall at x 65-273, y 176-195 (top left). The long video's label is one centred line,
+  'CGI · simulation · timelapse', above the clock.
 - STUDIED: with a caption on screen viewers spend ~40-60 % of its time READING it, not watching. Comprehension was
   equal at 12, 16 and 20 cps, but slow captions get re-read (2 of 3 vs 1 in 5). Read once, then leave: hold about
   the 15-cps reading time, at most ~2.6x it.

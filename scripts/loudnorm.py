@@ -11,6 +11,12 @@ mix that is muxed later. Always re-measure the final encoded file (scripts/av_ch
 the platform receives. Exit 1 if the result is more than 0.5 LU off the target or its true peak is more than 0.2 dB
 above the request.
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import json
 import os
 import re

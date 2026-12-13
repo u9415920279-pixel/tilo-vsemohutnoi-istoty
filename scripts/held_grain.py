@@ -1,6 +1,6 @@
 r"""held_grain.py - held film grain + TPDF dither: the anti-banding fix for dark gradients that survives YouTube.
 
-usage: python -I held_grain.py IN.mp4 OUT.mp4 [--from SECONDS] [--rms 2.5] [--clump 1.5] [--hold 12] [--floor 0.35]
+usage: python -I held_grain.py IN.mp4 OUT.mp4 [--from SECONDS] [--to SECONDS] [--rms 2.5] [--clump 1.5] [--hold 12] [--floor 0.35]
    or: from held_grain import HeldGrain
        g = HeldGrain(width, height)
        frame8 = g.finish(g.apply(frame_float_0_255, frame_index), frame_index)
@@ -16,6 +16,12 @@ pattern slides like a dirty window. Judge the result after a YouTube-like encode
 The file round trip uses accurate rounding in the scaler (without it each yuv -> rgb -> yuv trip darkened Y by
 1.27 levels, with it 0.025: the measurement references/long-video.md 3r++ quotes rounded as 0.02) and writes the three BT.709 tags inside the filter chain. Audio is copied.
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import json
 import os
 import subprocess
@@ -86,6 +92,7 @@ def main():
         return default
 
     t0, rms, clump = val("--from", 0.0), val("--rms", 2.5), val("--clump", 1.5)
+    t1 = val("--to", float("inf"))
     hold, floor = int(val("--hold", 12)), val("--floor", 0.35)
     if len(argv) != 2:
         print(__doc__)
@@ -112,7 +119,7 @@ def main():
         if len(buf) < n:
             break
         x = np.frombuffer(buf, np.uint8).reshape(h, w, 3)
-        if i / fps >= t0:
+        if t0 <= i / fps < t1:
             x = g.finish(g.apply(x.astype(np.float32), i), i)
         enc.stdin.write(x.tobytes())
         i += 1

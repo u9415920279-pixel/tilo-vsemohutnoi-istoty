@@ -22,6 +22,12 @@ API (all numpy float32):
         pulse everywhere at once. fu, fv = flow in texture periods per unit of t.
     deck_coords(elev, az, h_km, R_km)                    where rays from the ground meet a layer h km up (km east/north)
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import numpy as np
 
 

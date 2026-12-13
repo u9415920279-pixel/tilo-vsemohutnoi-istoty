@@ -14,6 +14,12 @@ level drops or stays low (jump <= +2 dB) and no onset >= 3 starts. A hit after a
 0.6 s before, then >= +6 dB over the dip) counts as the event's own sound: build -> silence -> hit. --skip ignores bookkeeping events (cut, clock).
 Exit 1 if an event has no sound of its own.
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import json
 import sys
 import wave

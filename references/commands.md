@@ -8,6 +8,7 @@ Sections:
 - Encode
 - Fix an existing file
 - Loudness
+- Mux a long video
 - Banding in dark scenes
 - Blender in the background
 - Keep the laptop awake
@@ -19,13 +20,14 @@ Sections:
 ## Check an encoded file
 TESTED 2026-12-12 (a finished Short passed every line; a chapter chunk tagged by CLI options failed the colour line).
 ```
-python -I scripts/av_check.py FINAL.mp4                 # tags, size, fps, audio, loudness, true peak, black edges
+python -I scripts/av_check.py FINAL.mp4 --short         # a Short (--long: a long video): tags, size, fps, audio, loudness, true peak, black edges
 python -I scripts/av_check.py FINAL.mp4 --cambi --vp9   # plus banding after a YouTube-like encode
 python -I scripts/motion_judder.py FINAL.mp4            # motion speed against the SOFT / HARD judder limits
 ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt,color_range,color_space,color_transfer,color_primaries -of csv=p=0 FINAL.mp4
 ffmpeg -hide_banner -nostats -i FINAL.mp4 -af ebur128=peak=true -f null -
 ```
 - The ffprobe line must print `yuv420p,tv,bt709,bt709,bt709`. The fields come out in the stream's own order (pix_fmt, color_range, color_space, color_transfer, color_primaries) whatever order you ask for (asked in reverse, the output was the same), so `yuv420p,tv,bt709,unknown,unknown` means transfer and primaries are missing.
+- Without --short / --long av_check takes the format from the frame (portrait = Short). Every script's flags and pass/fail limits: `python -I scripts/<name>.py --help` prints its docstring.
 - The ebur128 line ends with a Summary: I = integrated loudness (LUFS), LRA, Peak (true peak, dBTP). Measure the encoded file, never the WAV: the AAC encode raises peaks (references/sound-voice.md 3c).
 
 ## Encode
@@ -38,7 +40,7 @@ ffmpeg -y -framerate 24 -i "$F/f%05d.jpg" -i sound.wav \
 ```
 - ffmpeg reads a JPEG as full-range BT.601 (it reports yuvj444p, pc, bt470bg) and the scale filter converts from that by itself; naming the input (`in_color_matrix=bt601:in_range=pc`) gave the same numbers.
 - The three colour tags are written INSIDE the chain by setparams. CLI options (`-color_primaries bt709 -color_trc bt709 -colorspace bt709`) after a `-vf` or `-filter_complex` chain left transfer and primaries unknown (re-tested 2026-12-12; references/camera-finish.md 3d).
-- crf 15 and preset medium are what our long-video chunks use; the finisher's default is crf 16.
+- crf 15 and preset medium are what our long-video chunks use; the finisher's default is crf 16. Use 15 for anything that will be decoded and processed again (chunks that get post fixes or grain); a finished Short from the finisher at crf 16 passed every av_check line and is what we upload.
 
 Raw RGB frames from Python through a pipe (what scripts/held_grain.py does; TESTED 2026-12-12 in its self-test, tags pass afterwards):
 ```
@@ -74,14 +76,29 @@ python -I scripts/loudnorm.py RAW.mp4 FINAL.mp4      # two passes, -14 LUFS, TP 
 python -I scripts/loudnorm.py MIX.wav MIX_14.wav     # a mix that is muxed later stays PCM
 python -I scripts/av_check.py FINAL.mp4              # re-measure what the platform will get
 ```
+- For a long video run it on the mix WAV and mux after (section 'Mux a long video'); RAW.mp4 -> FINAL.mp4 is for a Short the finisher already muxed.
 - TP -1.5 is asked for so that the file lands under -1.0 dBTP after AAC. The script tries one linear gain first (the mix keeps its dynamics) and puts a light limiter in front only if the true-peak ceiling stops the gain short.
+
+## Mux a long video
+The joined picture (stream copy) plus the mix that loudnorm brought to -14 LUFS, with the three colour tags written in the same pass. TESTED 2026-12-13 on a 5-s chapter chunk tagged `yuv420p,tv,bt709,unknown,unknown` and a 5-s slice of the mix: bt709 three times afterwards, frame 0 identical byte for byte, `av_check.py --long` 0 FAIL.
+```
+ffmpeg -y -i PICTURE.mp4 -i MIX_14.wav -map 0:v:0 -map 1:a:0 -c:v copy \
+  -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 \
+  -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart FINAL.tmp.mp4 && mv FINAL.tmp.mp4 FINAL.mp4
+python -I scripts/av_check.py FINAL.mp4 --long
+```
+- Without the -bsf:v part a stream copy keeps whatever tags the chunks had (tested: still bt709,unknown,unknown). The bitstream filter changes labels, not pixels: right only when the pixels already are BT.709.
+- Loudness goes on the mix WAV first (`scripts/loudnorm.py MIX.wav MIX_14.wav`), then this mux: the picture is never re-encoded, and av_check measures the AAC result.
 
 ## Banding in dark scenes
 TESTED 2026-12-12 (references/lookdev-night.md 3t). Judge a dark gradient after a YouTube-like encode, never in the master.
 ```
 python -I scripts/av_check.py NIGHT.mp4 --cambi --vp9 --at 12 --len 10
 python -I scripts/held_grain.py IN.mp4 OUT.mp4 --from 33.0        # held grain from second 33 on; locked camera only
+python -I scripts/held_grain.py IN.mp4 OUT.mp4 --from 12 --to 20  # only 12-20 s, e.g. the tripod part before a push
 ```
+In your own Python loop (put the scripts folder on sys.path first; `python -I` does not):
+`from held_grain import HeldGrain; g = HeldGrain(width, height); frame8 = g.finish(g.apply(frame_float_0_255, frame_index), frame_index)`
 What av_check runs underneath (use these when you need a different bitrate):
 ```
 ffmpeg -y -loglevel error -ss 12 -t 10 -i NIGHT.mp4 -an -c:v libx264 -preset medium -b:v 3M -maxrate 4M -bufsize 6M -pix_fmt yuv420p proxy.mp4
@@ -120,13 +137,14 @@ The real order of a hybrid Short (Blender plates, numpy comp), as its final scri
 5. Music on top of the sound if the plan has it; check that it stays audible on a phone and under the events (references/sound-voice.md 3c+).
 6. Finish and encode (grain, bloom, halation, captions; BT.709 tags inside the chain), then `scripts/loudnorm.py RAW.mp4 FINAL.mp4`.
 7. QA on the encoded file: `scripts/av_check.py`, `scripts/motion_judder.py`, frame 0 through `scripts/frame_critic.py`, and the whole video seen at phone size (the eyes skill, if installed).
+8. Package and schedule: search the title and the frame-0 text for overused phrases and franchise collisions (references/facts.md); the description says "Simulation, not real footage" and the frame carries the CGI label; schedule the upload, then verify the scheduled state in YouTube Studio. TESTED free check without an API quota (2026-12-12): `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json` answers 403 for a private or scheduled video and 200 for a public one (check a public video as a control); the publish time itself needs Studio.
 
 ## Order of steps: a long video
 1. Narration lines first; their wav lengths are the timeline (references/sound-voice.md 4, references/long-video.md 3r).
-2. Chapters from the Shorts' comps, re-timed with say-see anchors; render in short chunks, resumable (3r, 3r++). `scripts/saysee.py PLAN.json` checks the picture against the words.
+2. Chapters from the Shorts' comps, re-timed with say-see anchors; render in short chunks, resumable (3r, 3r++). `scripts/saysee.py PLAN.json` checks the picture against the words (PLAN.json: "voice" [[wav, start_s]], "lines" [text], "events" [{"name", "t", "line", "phrase"}]; `--help` shows an example).
 3. The open: the promise at frame 0 plus one preview shot per chapter, cut from the finished chapters (3r+).
 4. Look at every chapter before assembly; fixes go on as a post step with the scale flags above (3r++).
-5. Sound: beds per chapter, event sounds on the anchored timeline, the score ducked under the voice, one mix; `scripts/loudnorm.py` on the mix or the muxed file; a speech recogniser on the final narration.
+5. Sound: beds per chapter, event sounds on the anchored timeline, the score ducked under the voice, one mix; `scripts/loudnorm.py MIX.wav MIX_14.wav` on the mix, then the mux command above; a speech recogniser on the final narration.
 6. Assemble, then `scripts/av_check.py FINAL.mp4 --long` and the say-see check again on the final.
 7. Package: chapters (STUDIED: first at 0:00, at least 3, each at least 10 s), end screen, thumbnails from a clean comp still, description (references/long-video.md 5, references/thumb.md).
 

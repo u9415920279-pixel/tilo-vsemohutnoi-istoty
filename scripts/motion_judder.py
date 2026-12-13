@@ -32,6 +32,12 @@ then up to 5 lines "hard A-B s (~N px/fr)" with the stretches to look at. --json
 seconds, soft_px, hard_px, local_median, global_median, soft_runs and hard_runs as [start_s, end_s, median px/fr],
 soft_total, hard_total, verdict.
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import json
 import subprocess
 import sys

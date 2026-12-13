@@ -22,6 +22,12 @@ lookdev-night.md 3t):
 Without --short / --long the format is taken from the frame (portrait = Short). --no-audio accepts a silent file
 (a chunk, a plate); --no-scan skips loudness and black (fast). Exit 1 on any FAIL.
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import json
 import os
 import re

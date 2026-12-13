@@ -21,6 +21,12 @@ horizon" splits a phrase; eye tracking: viewers prefer syntactic breaks, Gerber-
 Hits come from --hit T or from beats.json events whose name contains a HIT_KEYS word. Coverage is printed (no rule).
 Exit 1 on any FAIL.
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import json
 import sys
 

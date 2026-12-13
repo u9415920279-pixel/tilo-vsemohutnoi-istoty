@@ -25,6 +25,12 @@ Checks
   the old references must still be in the new ones at least as many times; each lost number is printed with the old
   line it came from. A wrong number is not deleted but kept behind the label CORRECTED, which keeps this check green.
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import collections
 import json
 import os

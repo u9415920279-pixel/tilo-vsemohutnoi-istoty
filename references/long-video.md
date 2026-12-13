@@ -68,6 +68,12 @@ Sections:
   shot per coming chapter, cut on the words that name it ("your own backyard" -> Geminids). Cut it from the finished
   chapters at assembly (build_open.py + open_montage.json (project files, not bundled)): no extra render,
   frame-exact trims.
+- MEASURED (as built for Long #1, 2026-12-12; not published yet, so its effect is TO TEST): the open is its own
+  27.3 s chapter. The promise runs 0-11.4 s in three shots (4.45 + 3.99 + 2.92 s: tele, wide, tele); then seven
+  preview shots of 1.0-1.4 s (the last 2.8 s) cut on the narration's words, 11.4-21.0 s; then the beach under the
+  spine question, with the title card at ~21.8-25.7 s (3.9 s: longer than the STUDIED <= 2 s in section 5).
+  Chapters join with 1.5 s dissolves. The end is a 19.8 s chapter from 386.6 s: the last line ends at 400.4 s,
+  then 6 s of calm picture under the end screen to 406.4 s.
 - TESTED (sound_sync on the no-voice bed): give each previewed world its own air and its note in the phone band (Mars'
   thin-air bed is below 300 Hz: use a wind band; vacuum gets a shimmer, not air): +3..+12 dB at each onset. A tele <->
   wide cut inside one scene keeps the scene's sound (a new angle is not a new event). sound_sync under-rates events

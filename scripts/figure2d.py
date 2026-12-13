@@ -11,6 +11,12 @@ astro_back, astro_side) and figure_closeup.png (figures set on the background wi
 Rules and sizes: references/figures.md 2 (the study note learning/2026-12-09-agent-figure-drawing.md is a project
 file, not bundled).
 """
+if __name__ == "__main__":
+    import sys as _sys
+    if len(_sys.argv) > 1 and _sys.argv[1] in ("-h", "--help"):
+        _enc = _sys.stdout.encoding or "utf-8"
+        print(__doc__.encode(_enc, "replace").decode(_enc))
+        _sys.exit(0)
 import math
 from PIL import Image, ImageDraw, ImageFilter
 

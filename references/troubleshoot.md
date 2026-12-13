@@ -25,7 +25,7 @@ Sections:
 
 - **The narrator names one thing while the picture shows another ("a hundred and fifty times" over a 10x red giant)**
   Cause: A Short's comp stretched linearly under new narration drifts off its words: measured +14.7 s, +9.7 s, +7.5 s.
-  Fix: Anchor every visible event to the word that names it (time_map anchors, PCHIP); picture may lead <= 3 s, never lag > 1 s; then check the meaning too, and add a pointer tag beside the object when the words and the picture differ. Tool: scripts/saysee.py checks the window from the narration wavs and an event list.
+  Fix: Anchor every visible event to the word that names it (time_map anchors, PCHIP); picture may lead <= 3 s, never lag > 1 s; then check the meaning too, and add a pointer tag beside the object when the words and the picture differ (the tag fades in on the word that names it). Tool: scripts/saysee.py checks the window from the narration wavs and an event list.
   Where: references/long-video.md 3r++
 
 - **Viewers read instead of watching the hit; captions get re-read or feel rushed**
@@ -252,7 +252,7 @@ Sections:
   Where: references/camera-finish.md 3d
 
 - **ffprobe shows bt709,unknown,unknown on chunks although the colour flags were given**
-  Cause: After a -vf/-filter_complex chain the CLI -color_primaries/-color_trc are overridden by the frames' unset properties (ffmpeg 9.1).
+  Cause: After a -vf/-filter_complex chain the CLI -color_primaries/-color_trc are overridden by the frames' unset properties (ffmpeg 9.1). The scale filter (out_color_matrix=bt709) sets only the matrix on the frames, which is why only color_space came out bt709 (yuv420p,tv,bt709,unknown,unknown).
   Fix: Inside the chain: format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv; on an existing file: -c copy -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1; never stream-copy-concat chunks whose tags differ. ffprobe prints the fields in the stream's own order (pix_fmt, color_range, color_space, color_transfer, color_primaries), so the two 'unknown' are transfer and primaries. Tool: scripts/av_check.py.
   Where: references/camera-finish.md 3d (TESTED 2026-12-12)
 
@@ -302,6 +302,10 @@ Sections:
   Cause: The event sound was placed on the chapter's own clock (a ping at 29.5 s of the chapter) while the say-see anchors had moved the picture to the word (35.2 s).
   Fix: TO TEST (patched 2026-12-12, the mix has not been re-run yet): give every event sound its time on the ANCHORED chapter timeline, the same time the picture event has, and re-check after every re-timing.
   Where: references/long-video.md 3r++ (say-see); references/sound-voice.md 3c+; references/sound-voice.md 3c (order of sound steps)
+- **The score is in the mix, but on a phone there is no music, only the hits**
+  Cause: The score lived in the bass: ~82 % of its energy below 300 Hz, and in the phone band (300-4000 Hz) it sat 8-12 dB under the sound between the hits.
+  Fix: Add a phone layer (a dark music-box ostinato around 290-700 Hz plus a pad, faster through each build, cut in the silences, a bell chord on each hit) and keep the music within about -3..+3 dB of the sound in 300-4000 Hz between the hits (measured after the fix: -1..+3 dB). Listen to a small copy on a phone before re-uploading many videos.
+  Where: references/sound-voice.md 3c+
 
 ## Packaging
 

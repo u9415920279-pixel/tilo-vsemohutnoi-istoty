@@ -115,6 +115,13 @@ TESTED (scripts/flowmap.py, numpy; eyes + motion_judder on every probe):
   the honest picture; get the change from light, cuts, counters. Mars twilight clouds (65 km, 38 m/s) at 53x: 0.3
   px/frame measured on 1920 (eyes: no visible change in 3 s); at 170x (dusk compressed to 8 s): 0.9 px/frame, eyes:
   first change 0.75 s, never still > 2 s.
+  Scope of the ~0.2 floor (MEASURED, that Mars probe): a soft cloud texture still read as still at 0.3 px/frame and
+  as moving at 0.9, so between ~0.2 and ~0.9 check with eyes, and aim for >= ~0.9 when the motion must be seen.
+  A moving camera (geometry only, not tested in a render): v = the camera's speed across the line of sight
+  relative to that layer, d = the distance to it; work out the nearest visible layer (it moves fastest) and the
+  far layer separately. When the limits disagree (our reading of two tests, not tested together): SOFT/HARD (3u)
+  hold for anything the eye follows; a time-lapse texture first obeys the ~1/4 feature size per frame and the
+  ~x500 clock cap below, and the on-screen counter carries the real rate.
   Where f_px comes from: f_px = lens / sensor width x the LONGER frame side in px (sensor 36 mm, sensor_fit AUTO;
   rule in references/values-color.md). On a 1920-long frame (a 1080x1920 Short or a 1920x1080 long video):
   24 mm -> 24 / 36 x 1920 = 1280; 35 mm -> 35 / 36 x 1920 = 1867; 50 mm -> 50 / 36 x 1920 = 2667;
