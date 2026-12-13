@@ -37,7 +37,8 @@ STUDIED (3 leading space videos measured with ebur128 + numpy; published mixing 
 - Harmony: warm major/sus2 add9 for home; jump up a major third for wonder; relative minor for far, lonely places;
   dread = no third, a 36-41 Hz drone with slow beating, sparse high pings. 40-60 bpm, no drums. One instrument
   palette for the whole video; change mood by harmony and register.
-- Transitions: 2-4 s crossfades on the picture dissolves with the chord change there; risers only into the 2-3 biggest
+- Transitions: 2-4 s crossfades on the picture dissolves with the chord change there (as built in our first long
+  video the dissolves are 1.5 s and the chord changes inside them: the sound follows the picture's dissolve); risers only into the 2-3 biggest
   reveals, with a 0.3-0.6 s cut to silence before the hit (silence device (a) of the list above).
 - Synth recipes: warm pad (5 saws +-8 cents, low-pass 1.8 kHz, 5 s reverb); cold drone (E1 + beating fifth, stretched,
   swept noise band, random pings, 8 s reverb); low riser (noise 200 Hz -> 4 kHz + saw up an octave, -30 -> -6 dB, cut
@@ -47,7 +48,8 @@ Order of sound steps for a narrated long video (the build of our first long vide
 the order as a whole is TO TEST; the numbers of each step are the ones in this section):
 1. Narration first, one wav per line. The line lengths and the holds between them ARE the timeline (section 4;
    references/long-video.md 3r).
-2. Beds per chapter (air, wind, the room of the place). No air, no bed: there the score carries the scene.
+2. Beds per chapter (air, wind, the room of the place). No air, no bed: there the score carries the scene (the
+   'shimmer' a vacuum world gets in 3r+ is a voice of the score, not a bed; as built, Enceladus has no bed).
 3. Event sounds at the picture events, on the same ANCHORED timeline as the picture. TO TEST (patched 2026-12-12,
    the mix not re-run yet): a ping left on the chapter's own clock sat at 29.5 s while its word and picture had
    moved to 35.2 s. Each event sound needs energy in the phone band (3c+). Level: under
@@ -55,6 +57,11 @@ the order as a whole is TO TEST; the numbers of each step are the ones in this s
 4. Music 12-16 dB under the voice, ducked 8-12 dB by the narration envelope; then the silence devices (a)-(c).
    As built in our first long video (12-12; TO TEST on a phone): the score sits 11 dB under the voice, not 14,
    because 14 dB under was judged inaudible on a phone speaker (the phone lesson in 3c+); ducking 10 dB.
+   How it was measured there (MEASURED from the mixer's code): RMS of the score against RMS of the narration over
+   the samples where the narration envelope is above 0.9, full band. UNRESOLVED: 11 (as built) or 14 (STUDIED);
+   decide by an A/B of two small copies on a phone, and start at 11-12 until then. How the 14-15 dB of the event
+   sounds (step 3) was measured is not recorded, and whether they must beat the SCORE (not only the bed) is open:
+   the test that decides is `scripts/sound_sync.py` (each event needs its own onset and a phone-band jump).
 5. One mix; `scripts/loudnorm.py MIX.wav MIX_14.wav`; mux with the picture (the tested command is in references/commands.md,
    'Mux a long video'); `scripts/av_check.py FINAL.mp4 --long`
    re-measures the encoded file.
@@ -149,7 +156,8 @@ its numbers stay as measured and are marked there.
   (break before the key word).
   THE ADOPTED, TESTED SETTING is this last sentence, "fenrir prosody x1.3"; read with the first sentence of this
   bullet it is the blend's timbre with the prosody half from am_fenrir (our reading; the blend's voices, weights
-  and speed are not recorded in this file).
+  and speed were not recorded here when this was written; they are now, in the recipe bullet of this section,
+  added 2026-12-12).
   "x1.3" is the prosody gain of the STUDIED block above: the factor that pushes the prosody half of the style
   vector (dims 128-255) away from the mean voice. "Prosody gain does not help" means that RAISING it did not help
   (x1.4-1.8 on the blend, x1.3 -> x1.5 on fenrir); x1.3 is the lowest gain the test lists for fenrir, and this file

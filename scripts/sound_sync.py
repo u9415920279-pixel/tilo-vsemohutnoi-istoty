@@ -2,6 +2,8 @@ r"""Does every visible event have its own sound? (Ben Burtt, WALL-E: "put a soun
 built together; in a voiceless Short the sound is the only voice the event has.)
 
 usage: python -I sound_sync.py SOUND.wav BEATS.json [--silent key1,key2] [--skip key1,key2] [--win 0.25]
+SOUND.wav: PCM 16, 24 or 32 bit (loudnorm.py writes 24-bit), any rate, mono or stereo. BEATS.json: a Short's
+{"events": {name: t}}; for a long video write one from the say-see plan ({"events": {name: t}} with the same t).
 
 For each beats.json event (events: {name: t}) it measures, around t:
 - onset: the strongest spectral-flux peak in [t - 0.12, t + win] divided by the median flux of the 4 s around it
@@ -29,8 +31,18 @@ import numpy as np
 
 def load(path):
     with wave.open(path) as w:
-        sr, ch, n = w.getframerate(), w.getnchannels(), w.getnframes()
-        x = np.frombuffer(w.readframes(n), "<i2").astype(np.float64) / 32768
+        sr, ch, n, sw = w.getframerate(), w.getnchannels(), w.getnframes(), w.getsampwidth()
+        raw = w.readframes(n)
+    if sw == 2:
+        x = np.frombuffer(raw, "<i2").astype(np.float64) / 32768
+    elif sw == 3:                                   # 24-bit PCM: little-endian 3-byte words, sign-extended
+        b = np.frombuffer(raw, np.uint8).reshape(-1, 3).astype(np.int32)
+        v = b[:, 0] | (b[:, 1] << 8) | (b[:, 2] << 16)
+        x = np.where(v >= 1 << 23, v - (1 << 24), v).astype(np.float64) / 8388608
+    elif sw == 4:
+        x = np.frombuffer(raw, "<i4").astype(np.float64) / 2147483648
+    else:
+        raise SystemExit(f"{path}: {8 * sw}-bit WAV not supported (use 16, 24 or 32-bit PCM)")
     if ch > 1:
         x = x.reshape(-1, ch).mean(1)
     return x, sr

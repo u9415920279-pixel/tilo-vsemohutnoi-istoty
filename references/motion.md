@@ -91,7 +91,8 @@ Rules:
   at phone size, and shorten or slow it if it is the subject.
 - Above HARD pick one: slow it / spread it over more time; draw point sources (stars) as streaks along the motion
   (blur = 0.5 x px/frame at 180 deg) so a still eye sees a line, not a stepping dot (our reasoning, to test on a
-  phone); or make that Short at 30 fps (comp-only cost, our plates are stills).
+  phone); or make that Short at 30 fps (comp-only cost, our plates are stills; a camera that moves in Blender renders
+  every frame, so there 30 fps costs 25 % more render time, and the tested encode block's -framerate 24 becomes 30).
 - What 30 fps buys (from the numbers above, not a new test): an even cadence on 60, 90 and 120 Hz screens, so the
   12 Hz stutter (60 Hz) and the 6 Hz beat (90 Hz) go, and each step is 0.8x as long (24 / 30). The px-per-second
   limit itself does not rise: SOFT = width / 7 px per second at any frame rate (1080 / 7 = 154 px/s = 6.4 px/fr at
@@ -111,6 +112,8 @@ per-pixel phase offsets from low-frequency noise. Variance-preserving blend (Hei
 TESTED (scripts/flowmap.py, numpy; eyes + motion_judder on every probe):
 - Time-rate test first: apparent motion = v / d x rate / fps x f_px. < ~0.2 px/frame reads still; 0.2 .. SOFT
   (3u) = stream it; > ~25 px/frame = steady streaks in a long exposure (draw static) or boiling in a short one (avoid).
+  This holds for a cloud deck or any volume, not only for point sources: draw the deck static with soft streaks
+  along the motion (the long-exposure look); the streak remedy of 3u names stars, this one covers volumes.
   Enceladus grains (~100 m/s at ~600 m) [the ~100 m/s is the speed assumed in this example; references/volumes.md gives a mean of ~35 m/s and an escape speed of 235-239 m/s, so put in the speed of the grains you show: 35 m/s is 9 x 35 / 100 = 3.2 px/frame in real time] are 9 px/frame even in real time and 400+ at our 46-670x: frozen plumes are
   the honest picture; get the change from light, cuts, counters. Mars twilight clouds (65 km, 38 m/s) at 53x: 0.3
   px/frame measured on 1920 (eyes: no visible change in 3 s); at 170x (dusk compressed to 8 s): 0.9 px/frame, eyes:

@@ -27,6 +27,7 @@ ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt,color_range,co
 ffmpeg -hide_banner -nostats -i FINAL.mp4 -af ebur128=peak=true -f null -
 ```
 - The ffprobe line must print `yuv420p,tv,bt709,bt709,bt709`. The fields come out in the stream's own order (pix_fmt, color_range, color_space, color_transfer, color_primaries) whatever order you ask for (asked in reverse, the output was the same), so `yuv420p,tv,bt709,unknown,unknown` means transfer and primaries are missing.
+- av_check prints the loudness range (LRA) but does not judge it: narrated 5-8 LU, music-only stretches 10-12 (references/sound-voice.md 3c). motion_judder skips low-contrast blocks, so a hazy deck can pass unseen: look at it too.
 - Without --short / --long av_check takes the format from the frame (portrait = Short). Every script's flags and pass/fail limits: `python -I scripts/<name>.py --help` prints its docstring.
 - The ebur128 line ends with a Summary: I = integrated loudness (LUFS), LRA, Peak (true peak, dBTP). Measure the encoded file, never the WAV: the AAC encode raises peaks (references/sound-voice.md 3c).
 
@@ -115,6 +116,7 @@ B="$HOME/AppData/Local/Programs/blender-5.3.0-windows-x64/blender.exe"
 ```
 - The output path is absolute (`$(pwd -W)` in Git Bash). With `-b --factory-startup` a relative or `//` path resolved against the drive root: files went missing and stray EXRs appeared there (references/blender.md 3).
 - `-t 4` on a 6-thread CPU leaves room for the second heavy job; two heavy jobs at most on the 8 GB laptop, never two Blender jobs.
+- Free RAM before a second heavy job (PowerShell): `(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB` (GB). MEASURED 2026-12-13: 0.5 GB of 7.7 free while a long-video chapter render ran, so the long mix waited. Our working rule, not a tested limit: under ~1 GB free, start no second heavy job (a third job once filled C: through the pagefile).
 - Make every queue resumable: skip a plate whose output exists, write chunks to `.tmp` and rename, log with absolute paths, and never edit a script while a run uses it (fix a copy, swap it in after the run).
 
 ## Keep the laptop awake
@@ -168,3 +170,10 @@ They live in the channel's own project folder (pipeline/tools/ or a video's work
 | qa_sheet.py | contact sheet of a finished Short with the Shorts interface zones drawn | references/camera-finish.md 3a+ |
 | music_add.py and the sound scripts of each video | the score and the event sounds from music.json and beats.json | references/sound-voice.md 3c+ |
 | long_comp.py, post_long.py, assemble_long.py, sound_long.py | the chapter driver, post fixes, assembly and mix of the first long video | references/long-video.md 3r, 3r++ |
+
+Their command lines (from their docstrings), for the narration checks of references/sound-voice.md 4:
+```
+python pipeline/tools/ear.py voice/l1.wav voice/l2.wav --ref "Line one." --ref "Line two." [--json out.json]   # WER, unclear words
+python pipeline/tools/ear.py MIX_14.wav                     # a long file is cut into 30-s windows (TO TEST: the final mix)
+python pipeline/tools/narr_stats.py --name v3 voice/l1.wav voice/l2.wav --refs-json lines.json   # rate, pauses, pitch range
+```

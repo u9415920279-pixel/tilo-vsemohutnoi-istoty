@@ -11,6 +11,8 @@ First decide whether the motion is real at the shot's time rate (the stream / bl
     > ~25 px/frame: a long exposure sees steady streaks (draw it static, streaked); a short one sees it boil (avoid)
 Examples: Enceladus grains 100 m/s at 600 m, 46-670x: 400+ px/frame -> static streaks (what our comp does).
 Mars twilight CO2 clouds 30 m/s at 60 km height, seen at 10 deg elevation (~300 km), 53x: ~0.4 px/frame -> STREAM.
+(A worked example. The probe we measured is in references/motion.md 3v: 65 km, 38 m/s, 53x = 0.3 px/frame on
+1920, and it read as still.)
 
 API (all numpy float32):
     tex = fbm_tile(n, beta, seed, aniso=(sx, sy))      periodic noise in [0, 1], power ~ k^-beta

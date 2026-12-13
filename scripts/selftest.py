@@ -98,6 +98,10 @@ def main():
         s1, _ = run("sound_sync.py", sw_, bg)
         s2, _ = run("sound_sync.py", sw_, bb)
         check("sound_sync pass/fail", s1 == 0 and s2 == 1, f"own sound exit {s1} (want 0), bed only exit {s2} (want 1)")
+        sw24 = os.path.join(tmp, "own24.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", sw_, "-c:a", "pcm_s24le", sw24])
+        s3, o3 = run("sound_sync.py", sw24, bg)
+        check("sound_sync reads 24-bit WAV", s3 == s1 and os.path.exists(sw24), f"24-bit exit {s3}, 16-bit exit {s1}")
 
         # 6. trap_check: a 3 s plan with a late first word and a long tail is flagged
         d = os.path.join(tmp, "short")

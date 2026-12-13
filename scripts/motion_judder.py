@@ -5,7 +5,8 @@ learning/2026-12-12-judder-24fps.md is a project file, not bundled; rules: refer
 
 Per frame pair, decoded at 1/4 size in grey:
   - global shift (phase correlation over the whole frame) = camera pan / push at the frame edge
-  - local speed: phase correlation in a 4 x 6 grid of blocks (flat sky blocks skipped); p90 over blocks = the fast parts
+  - local speed: phase correlation in a 4 x 6 grid of blocks (blocks with a grey std under 2.0 levels at 1/4 size are skipped: a low-contrast haze or cloud deck can PASS
+    unseen, so confirm a hazy shot with eyes); p90 over blocks = the fast parts
 Speeds are full-frame pixels per frame. Stretches count only when they last >= 0.5 s (cuts and flashes are spikes).
 
 Limits (frame-width terms, so they work for 1080x1920 Shorts and 1920x1080 longs):
